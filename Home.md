@@ -1,7 +1,10 @@
 # Wiki Grupo 12 - INF236
 
 ## Documentación del proyecto
-//Agregar información a esta sección
+En este proyecto se encontraran los siguentes items:
+* [Actores relevantes y Diagrama de contexto](actores-relevantes-y-diagrama-de-contexto)
+* [Modelo de Dominio](modelo-de-dominio)
+Actualmente no se ha podido levantar el proyecto base debido a que el equipo se encuentra en la etapa inicial de análisis y diseño. La evidencia presentada corresponde al uso del material trabajado en clases, la presentación del proyecto del cliente y la documentación inicial en la Wiki.
 
 ## Objetivos y criterios de éxito
 //Agregar información a esta sección

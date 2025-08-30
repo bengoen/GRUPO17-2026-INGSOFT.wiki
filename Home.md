@@ -8,8 +8,8 @@
 ## Actores relevantes y Diagrama de contexto
 ### Actores relevantes
 Encontramos:
-- ***Producto***: Sistema de Préstamos Digitales.
-- ***Entidades externas/Agentes***: 
+- **Producto**: Sistema de Préstamos Digitales.
+- **Entidades externas/Agentes**: 
     - Sistema de firma digital.
     - Sistema evaluador de riesgo.
     - Plataforma de notificaciones.

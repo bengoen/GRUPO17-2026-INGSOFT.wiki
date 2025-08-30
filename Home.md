@@ -1,6 +1,7 @@
 # Wiki Grupo 12 - INF236
 
 ## Documentación del proyecto
+//Agregar información a esta sección
 
 ## Objetivos y criterios de éxito
 //Agregar información a esta sección

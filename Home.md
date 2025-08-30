@@ -6,7 +6,7 @@ En este proyecto se encontraran los siguentes items:
 * [Actores relevantes y Diagrama de contexto](#actores-relevantes-y-diagrama-de-contexto)
 * [Modelo de dominio](#modelo-de-dominio)
 
-Donde en el item de Actores relevantes y Diagrama de contexto, se encuentran como identificamos a los actores dentro del proyecto y se da a mostrar el diagrama de contexto
+Donde en el item de Actores relevantes y Diagrama de contexto, se encuentran como identificamos a los actores dentro del proyecto y se da a mostrar el Diagrama de contexto.
 
 Actualmente no se ha podido levantar el proyecto base debido a que el equipo se encuentra en la etapa inicial de análisis y diseño. La evidencia presentada corresponde al uso del material trabajado en clases y la presentación del proyecto del cliente.
 

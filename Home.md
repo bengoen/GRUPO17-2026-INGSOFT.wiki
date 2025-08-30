@@ -8,7 +8,7 @@ En este proyecto se encontraran los siguentes items:
 
 Donde en el item de Actores relevantes y Diagrama de contexto, se encuentran como identificamos a los actores dentro del proyecto y se da a mostrar el diagrama de contexto
 
-Actualmente no se ha podido levantar el proyecto base debido a que el equipo se encuentra en la etapa inicial de análisis y diseño. La evidencia presentada corresponde al uso del material trabajado en clases, la presentación del proyecto del cliente y la documentación inicial en la Wiki.
+Actualmente no se ha podido levantar el proyecto base debido a que el equipo se encuentra en la etapa inicial de análisis y diseño. La evidencia presentada corresponde al uso del material trabajado en clases y la presentación del proyecto del cliente.
 
 * [PPTs del ramo](https://aula.usm.cl/course/view.php?id=53431&section=2)
 * [Video de la presentacion del proyecto](https://aula.usm.cl/mod/resource/view.php?id=6926137)

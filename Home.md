@@ -10,6 +10,12 @@ Actualmente no se ha podido levantar el proyecto base debido a que el equipo se 
 ## Objetivos y criterios de éxito
 Se distinguen dos tipos de objetivos: los del **Producto**, que se enfocan en el valor que la solución aportará al negocio y los del **Proyecto**, que se centran en la ejecución exitosa de la solución.
 
+### 1. Objetivos del Producto (Metas de Negocio)
+
+*   **Objetivo 1: Aumentar la competitividad en el mercado de préstamos de consumo.**
+    *   **Problema que soluciona:** El actual tiempo que toma aprobar o rechazar un préstamo de consumo es de 1 semana. Es muy superior a las 24 horas de la competencia.
+    *   **Criterio de Éxito:** Reducir el tiempo promedio desde la solicitud hasta el desembolso a un máximo de 24 horas para el 95% de los casos, dentro de los primeros 6 meses de operación.
+
 ## Actores relevantes y Diagrama de contexto
 ### Actores relevantes
 Encontramos:

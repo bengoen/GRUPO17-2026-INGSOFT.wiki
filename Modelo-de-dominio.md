@@ -1,4 +1,5 @@
 ## Modelo de dominio
 <figure>
-  <img width="749" height="534" alt="image" src="https://github.com/user-attachments/assets/9309a8e7-4362-4112-a0f7-b7dcfb923037" />
+  <img width="1178" height="841" alt="Screenshot 2025-09-28 182403" src="https://github.com/user-attachments/assets/1f167020-52d1-48ea-a832-8f53fd066e39"/>
+
 </figure>

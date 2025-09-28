@@ -1,7 +1,7 @@
 # Wiki Grupo 12 - INF236
 
 ## Documentación del proyecto
-En este proyecto se encontraran los siguentes items:
+En este proyecto se encontrarán los siguientes items:
 * [Objetivos y criterios de éxito](#objetivos-y-criterios-de-éxito)
 * [Actores relevantes y Diagrama de contexto](#actores-relevantes-y-diagrama-de-contexto)
 * [Modelo de dominio](#modelo-de-dominio)

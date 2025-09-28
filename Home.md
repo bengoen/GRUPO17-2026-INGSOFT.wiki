@@ -11,7 +11,7 @@ Donde en el item de Actores relevantes y Diagrama de contexto, se encuentran com
 Actualmente no se ha podido levantar el proyecto base debido a que el equipo se encuentra en la etapa inicial de análisis y diseño. La evidencia presentada corresponde al uso del material trabajado en clases y la presentación del proyecto del cliente.
 
 * [PPTs del ramo](https://aula.usm.cl/course/view.php?id=53431&section=2)
-* [Video de la presentacion del proyecto](https://aula.usm.cl/mod/resource/view.php?id=6926137)
+* [Video de la presentación del proyecto](https://aula.usm.cl/mod/resource/view.php?id=6926137)
 
 ## Objetivos y criterios de éxito
 Se distinguen dos tipos de objetivos: los del **Producto**, que se enfocan en el valor que la solución aportará al negocio y los del **Proyecto**, que se centran en la ejecución exitosa de la solución.

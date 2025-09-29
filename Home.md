@@ -6,7 +6,7 @@ En este proyecto se encontrarán los siguientes items:
 * [Actores relevantes](Actores-relevantes)
 * [Diagrama de contexto](Diagrama-de-contexto)
 * [Diagramas de Secuencia](Diagramas-de-Secuencia)
-* [Modelo de dominio](#modelo-de-dominio)
+* [Modelo de dominio](Modelo-de-dominio)
 
 Donde podemos encontrar en la pagina de Diagrama de Secuencias, los 3 diagramas de secuencias, uno por HU.
 

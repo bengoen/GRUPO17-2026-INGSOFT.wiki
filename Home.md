@@ -3,10 +3,12 @@
 ## Documentación del proyecto
 En este proyecto se encontrarán los siguientes items:
 * [Objetivos y criterios de éxito](#objetivos-y-criterios-de-éxito)
-* [Actores relevantes y Diagrama de contexto](#actores-relevantes-y-diagrama-de-contexto)
+* [Actores relevantes](Actores-relevantes)
+* [Diagrama de contexto](Diagrama-de-contexto)
+* [Diagramas de Secuencias](Diagrama-de-Secuencias)
 * [Modelo de dominio](#modelo-de-dominio)
 
-Donde en el item de Actores relevantes y Diagrama de contexto, se encuentran como identificamos a los actores dentro del proyecto y se da a mostrar el Diagrama de contexto.
+Donde podemos encontrar en la pagina de Diagrama de Secuencias, los 3 diagramas de secuencias, uno por HU.
 
 Actualmente no se ha podido levantar el proyecto base debido a que el equipo se encuentra en la etapa inicial de análisis y diseño. La evidencia presentada corresponde al uso del material trabajado en clases y la presentación del proyecto del cliente.
 

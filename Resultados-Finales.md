@@ -46,7 +46,7 @@ Estas con las **principales funcionalidades** del sistema.
 
 ## 3. Aspectos trabajados vs. objetivos del proyecto
 
-Tomando los objetivos que teníamos en la Wiki:
+Tomando los objetivos que teníamos:
 
 ### 3.1 Objetivos de Producto (Negocio)
 

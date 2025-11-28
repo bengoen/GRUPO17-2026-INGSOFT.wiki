@@ -48,3 +48,163 @@ Este hito agrega un simulador de préstamos realista, integrado a la página exi
 - Los parámetros de tasas, comisión, seguro y cargo fijo son configurables en `loanSimulator.js` para iterar rápidamente con el equipo.
 - Para levantar los servicios del Docker recordar: `docker-compose up -d`
 - Haciendo simplemente eso ya podemos usar la página.
+
+
+## HU002 – Monitorear el Estado de mi Solicitud de Préstamo (Node.js + PostgreSQL + Worker)
+Este hito implementa el monitoreo del estado de las solicitudes de préstamo, incluyendo la actualización de estado, la generación de eventos y el envío simulado de notificaciones a través de un *worker* interno.
+
+### ¿Qué se agregó?
+- **Endpoints REST** para consultar y actualizar el estado de las solicitudes:
+  - `GET /api/loan-requests?applicantId=1` → lista solicitudes por usuario.
+  - `GET /api/loan-requests/:id/status` → obtiene el estado actual y posibles próximas acciones.
+  - `PATCH /api/loan-requests/:id/status` → cambia el estado y encola una notificación.
+  - `GET /api/loan-requests/:id/timeline` → devuelve el historial de eventos asociados.
+- **Worker de notificaciones (notificationWorker.js)**:
+  - Procesa periódicamente las notificaciones encoladas.
+  - Inserta en la tabla `loan_request_events` el evento `NOTIFICATION_SENT`.
+  - Actualiza el estado de la notificación a `SENT`.
+- **Eventos automáticos registrados en base de datos:**
+  - `STATE_CHANGED` → al modificar el estado.
+  - `NOTIFICATION_SENT` → cuando el worker procesa la notificación.
+
+#### Archivos modificados / añadidos
+- `src/routes/loanStatus.js`  
+  Define todos los endpoints HU002 y gestiona el cambio de estado con `::loan_status` y encolado de notificaciones.
+- `src/workers/notificationWorker.js`  
+  Worker en background que procesa la tabla `notifications`, genera eventos `NOTIFICATION_SENT` y actualiza el estado `SENT`.
+- `src/views/requests.ejs`  
+  Vista para listar las solicitudes y visualizar el estado actual.
+- `src/views/request_detail.ejs`  
+  Vista detallada que consulta dinámicamente el estado y línea de tiempo mediante `fetch`.
+- `index.js`  
+  Se integra el router HU002:
+  ```js
+  const loanStatusRouterFactory = require('./src/routes/loanStatus');
+  app.use('/api', loanStatusRouterFactory(pool));
+
+  Y se inicializa el worker:
+
+  const startNotificationWorker = require('./src/workers/notificationWorker');
+  startNotificationWorker(pool);
+
+#### Cambios en la base de datos
+- Script de inicialización `db/init/001_hu002.sql`:
+  - Crea el tipo `ENUM loan_status` con valores válidos (`PENDING_EVAL`, `APPROVED`, `REJECTED`, `CONTRACT_PENDING`, `CONTRACT_SIGNED`, `ACTIVE`, `DISBURSED`).
+  - Tablas adicionales:
+    - `loan_request_events` → registro histórico de cambios y notificaciones.
+    - `notifications` → cola de mensajes pendientes/enviados.
+  - Trigger `on_lr_state_change` → registra automáticamente un evento `STATE_CHANGED` al actualizar el estado en `loan_requests`.
+
+### Cómo usar
+1. Levantar el entorno Docker
+   - docker compose up -d
+2. Crear una solicitud
+   - Invoke-RestMethod -Uri "http://localhost:3000/api/loan-requests" `
+     -Method POST -ContentType "application/json" `
+     -Body '{"amount":1000000,"termMonths":12,"monthlyRate":0.02,"monthlyPayment":95000,"applicantId":1}'
+3. Consultar estado
+   - Invoke-RestMethod -Uri "http://localhost:3000/api/loan-requests/1/status" -Method GET
+4. Cambiar estado (dispara notificación)
+   - Invoke-RestMethod -Uri "http://localhost:3000/api/loan-requests/1/status" `
+    -Method PATCH -ContentType "application/json" `
+    -Body '{"status":"APPROVED"}'
+5. Ver timeline
+   - Invoke-RestMethod -Uri "http://localhost:3000/api/loan-requests/1/timeline" -Method GET
+6. Ver logs
+   - docker compose logs -f app
+   - Debe aparecer:
+   - [NOTIFY] status_changed via EMAIL for LR 1 { newStatus: 'APPROVED' }
+
+### Flujo HU002 cubierto
+  - El cliente puede consultar sus solicitudes y ver su estado actual.
+  - Al cambiar de estado, se registra un evento STATE_CHANGED y se encola una notificación.
+  - El worker procesa las notificaciones y genera NOTIFICATION_SENT.
+  - El usuario puede revisar todo el historial en /api/loan-requests/:id/timeline o en la vista /requests/:id.
+
+#### Notas
+  - El worker se ejecuta cada 5 segundos y maneja hasta 20 notificaciones pendientes por ciclo.
+  - El flujo es completamente autónomo y extensible para nuevos canales (SMS, push, etc).
+
+
+## HU003 – Gestionar la Aprobación y Firma del Préstamo (Contrato + Firma Digital + Préstamos Activos)
+Esta HU implementa el flujo completo de formalización del préstamo: desde la revisión del contrato y la firma digital simulada, hasta la visualización de los préstamos activos y sus cuotas.
+
+## ¿Qué se agregó?
+- **Contrato web del préstamo**
+  - Vista `GET /requests/:id/contract` donde el cliente puede revisar un contrato generado en base a la solicitud de préstamo.
+  - El contrato incluye:
+    - Datos del cliente (nombre, RUT/RUN, email) asociados al `applicantId` de la solicitud.
+    - Monto solicitado, plazo en meses, tasa mensual estimada y cuota mensual.
+    - Un cuadro referencial con las primeras cuotas, mostrando capital, interés, pago total y fecha estimada de vencimiento.
+  - El cálculo del cuadro de cuotas se realiza en `src/utils/installments.js`, reutilizando la misma lógica de simulación (comisión de apertura financiada, seguro mensual y cargo fijo).
+- **Proceso de firma digital (simulado)**
+  - Desde el detalle de una solicitud (`GET /requests/:id`) o el listado (`GET /requests`) se habilita el botón **“Revisar y firmar contrato”** cuando el estado del préstamo es `APPROVED` o `CONTRACT_PENDING`.
+  - En la vista de contrato (`/requests/:id/contract`):
+    - El cliente revisa el texto legal y el resumen del préstamo.
+    - Al presionar **“Estoy de acuerdo, continuar a firma digital”**, el front llama a  
+      `POST /api/loan-requests/:id/contract/start-sign`, que:
+      - Registra un evento `CONTRACT_SENT_TO_SIGNATURE` en la tabla de eventos.
+      - Cambia el estado a `CONTRACT_PENDING` (si estaba `APPROVED`).
+    - Luego se solicita un código de verificación (simulado, por ejemplo `123456`); al confirmarlo se llama a  
+      `POST /api/loan-requests/:id/contract/confirm-sign`, que:
+      - Registra los eventos `CONTRACT_SIGNED` y `DISBURSEMENT_STARTED`.
+      - Actualiza el estado del préstamo a `ACTIVE`, lo que representa un contrato firmado y el inicio del desembolso.
+- **Préstamos activos y cuotas**
+  - Nueva vista `GET /my-loans` que lista los préstamos activos del cliente:
+    - Se obtiene el `applicantId` del usuario actual desde `localStorage` (configurado en HU004 al registrarse/iniciar sesión).
+    - Se consume `GET /api/loan-requests?applicantId=<id>` y se filtran estados `ACTIVE`, `DISBURSED` y `CONTRACT_SIGNED`.
+  - Por cada préstamo activo se muestra una tarjeta (card) que incluye:
+    - Título con `Préstamo #ID` y monto original solicitado.
+    - Estado legible (Activo, Desembolsado, Contrato firmado) con un *badge* de color (verde para activo, azul para estados finalizados).
+    - Próximo pago y progreso:
+      - Se consulta `GET /api/loan-requests/:id/installments` para obtener el cuadro de cuotas.
+      - Se calcula el “próximo pago” como la primera cuota estimada y se muestra como `Próximo pago: $monto el fecha`.
+      - Se indica el progreso como texto del estilo `Cuota 1 de N`.
+    - Botón **“Ver detalle”** que expande un acordeón con la tabla de amortización, mostrando por cada cuota:
+      - Número de cuota.
+      - Fecha de vencimiento estimada.
+      - Capital.
+      - Interés.
+      - Total a pagar.
+      - Saldo restante.
+
+#### Archivos modificados/añadidos
+- Backend
+  - `src/utils/installments.js` → lógica compartida de cálculo de cuotas (usada en el contrato y en “Mis préstamos activos”).  
+  - `src/routes/loanStatus.js` → endpoints `status`, `installments` y `contract/*` para HU003.  
+  - `index.js` → rutas de vistas `/requests/:id/contract` y `/my-loans`.
+- Frontend
+  - `src/views/contract.ejs` → contrato web con resumen del préstamo y pasos de firma digital simulada.  
+  - `src/views/my_loans.ejs` → tarjetas de préstamos activos del usuario actual, con resumen, próximo pago, progreso y tabla de amortización desplegable.  
+  - `src/views/request_detail.ejs` → resumen de la solicitud con estado legible y navegación hacia contrato y préstamos activos.  
+  - `src/views/partials/header.ejs` → enlace “Mis Préstamos Activos” en la barra de navegación.
+
+#### Endpoints y vistas clave
+- **Vistas**
+  - `GET /requests/:id`  
+    - Muestra un resumen de la solicitud (estado legible, fecha de última actualización, monto, plazo y cuota) y botones para:
+      - “Revisar y firmar contrato” (lleva a `/requests/:id/contract`).
+      - “Ver préstamos activos” (lleva a `/my-loans` usando el `applicantId` actual).
+  - `GET /requests/:id/contract`  
+    - Muestra el contrato legal con resumen del préstamo y guía al usuario por el proceso de firma digital simulada.
+  - `GET /my-loans`  
+    - Lista las tarjetas de préstamos activos para el solicitante logueado y permite ver el detalle de las cuotas.
+- **API (implementadas en `src/routes/loanStatus.js`)**
+  - `GET /api/loan-requests/:id/status`  
+    - Devuelve `status`, `updated_at` y un arreglo `next_actions` con acciones siguientes sugeridas (por ejemplo `REVIEW_CONTRACT`, `VIEW_INSTALLMENTS`).
+  - `GET /api/loan-requests/:id/installments`  
+    - Calcula el cuadro de cuotas (capital, interés, seguro, cargo, pago total, saldo restante) a partir de los datos del préstamo y devuelve también un resumen de totales.
+  - `POST /api/loan-requests/:id/contract/review`  
+    - Registra un evento `CONTRACT_REVIEWED` para auditar que el cliente revisó el contrato.
+  - `POST /api/loan-requests/:id/contract/start-sign`  
+    - Simula el envío del contrato al proveedor de firma digital y cambia el estado a `CONTRACT_PENDING` cuando corresponde.
+  - `POST /api/loan-requests/:id/contract/confirm-sign`  
+    - Simula la confirmación de firma digital, registra los eventos de firma y desembolso, y actualiza el estado a `ACTIVE`.
+
+### Cómo usar HU003 desde la página
+1. Simular y crear una solicitud (HU001) desde `/simulator` o la sección “Simula tu préstamo ideal” en la home.  
+2. Registrar o iniciar sesión (HU004) para asociar la simulación a un solicitante (`applicantId`).  
+3. Aprobar la solicitud (HU002) cambiando su estado a `APPROVED` (vía API o botones internos).  
+4. Entrar a **“Mis Solicitudes”** (`/requests`), abrir la solicitud (`/requests/:id`) y usar el botón **“Revisar y firmar contrato”** para ir a `/requests/:id/contract`.  
+5. Revisar el contrato, continuar a firma digital y confirmar con el código simulado para que el préstamo pase a estado `ACTIVE`.  
+6. Ir a **“Mis Préstamos Activos”** (`/my-loans`) para ver las tarjetas de los préstamos activos y, si se desea, desplegar el detalle de cuotas mediante el botón **“Ver detalle”**.

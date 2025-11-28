@@ -25,7 +25,7 @@
 ## HU004: Registro, Autenticación y Gestión de Perfil
 **Historia de Usuario (HU004):** Como Solicitante, quiero crear una cuenta personal y autenticarme en la plataforma, para resguardar mi información privada y asegurar que solo yo pueda acceder a mi historial de solicitudes y préstamos.
 
-### Criterios de Aceptación:
+### Criterios de Aceptación
 - Dado que soy un usuario nuevo en la plataforma, cuando completo el formulario de registro con mis datos personales y defino una contraseña, entonces el sistema almacena mi contraseña de forma encriptada (hash) y me inicia la sesión automáticamente.
 - Dado que ya poseo una cuenta registrada, cuando ingreso mi RUT y contraseña en el formulario de inicio de sesión, entonces el sistema valida mis credenciales y, si son correctas, me permite el acceso a mi zona privada.
 - Dado que me encuentro autenticado en el sistema, cuando accedo a la sección "Mi Cuenta", entonces puedo visualizar un resumen de mis datos de perfil y tengo la opción de cerrar mi sesión de forma segura.
@@ -36,7 +36,7 @@
 ## HU005: Pago de Cuotas del Préstamo
 **Historia de Usuario (HU005):** Como Cliente, quiero pagar las cuotas asociadas a mi préstamo activo, para mantenerme al día y evitar atrasos.
 
-### Criterios de Aceptación:
+### Criterios de Aceptación
 - Dado que tengo un préstamo activo, cuando accedo a la sección "Mis Préstamos Activos" y selecciono un préstamo, entonces puedo visualizar sus cuotas pendientes, incluyendo número de cuota, monto y fecha de vencimiento.
 - Dado que selecciono una cuota pendiente, cuando confirmo el pago indicando la fecha y el medio de pago, entonces el sistema registra esa cuota como “Pagada”.
 - Dado que una cuota es pagada después de su fecha de vencimiento, cuando registro ese pago, entonces el sistema calcula automáticamente un recargo por mora según una regla simple definida por el negocio (por ejemplo, un 2% del monto de la cuota).
@@ -47,4 +47,4 @@
 ## HU006: Consultar historial de pagos de mis cuotas (Historial + Comprobante simple)
 **Historia de Usuario (HU006):** Como solicitante con préstamos activos, quiero poder ver un historial claro de los pagos que he realizado sobre las cuotas de cada préstamo para validar que mis pagos se han aplicado correctamente y contar con un comprobante simple dentro del mismo portal.
 
-### Criterios de Aceptación:
+### Criterios de Aceptación

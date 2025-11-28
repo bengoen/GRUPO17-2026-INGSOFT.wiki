@@ -2,7 +2,7 @@
 
 ## Documentación del proyecto
 Se enlista a continuación toda la documentación del proyecto:
-* [Actores relevantes](Actores-relevantes)
+* [Actores Relevantes](Actores-Relevantes)
 * [Diagrama de contexto](Diagrama-de-contexto)
 * [Diagramas de Secuencia e Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario)
 * [Objetivos y Criterios de Éxito](Objetivos-y-Criterios-de-Éxito)

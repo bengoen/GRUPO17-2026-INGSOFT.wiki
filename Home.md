@@ -8,10 +8,6 @@ En este proyecto se encontrarán los siguientes items:
 * [Diagramas de Secuencia e Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario)
 * [Modelo de dominio](Modelo-de-dominio)
 
-Donde podemos encontrar en la pagina de Diagrama de Secuencias, los 3 diagramas de secuencias, uno por HU.
-
-Actualmente no se ha podido levantar el proyecto base debido a que el equipo se encuentra en la etapa inicial de análisis y diseño. La evidencia presentada corresponde al uso del material trabajado en clases y la presentación del proyecto del cliente.
-
 * [PPTs del ramo](https://aula.usm.cl/course/view.php?id=53431&section=2)
 * [Video de la presentación del proyecto](https://aula.usm.cl/mod/resource/view.php?id=6926137)
 

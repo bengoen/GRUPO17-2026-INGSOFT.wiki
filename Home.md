@@ -5,7 +5,7 @@ En este proyecto se encontrarán los siguientes items:
 * [Objetivos y criterios de éxito](#objetivos-y-criterios-de-éxito)
 * [Actores relevantes](Actores-relevantes)
 * [Diagrama de contexto](Diagrama-de-contexto)
-* [Diagramas de Secuencia e Historias de Usuario](Diagramas-de-Secuencia)
+* [Diagramas de Secuencia e Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario)
 * [Modelo de dominio](Modelo-de-dominio)
 
 Donde podemos encontrar en la pagina de Diagrama de Secuencias, los 3 diagramas de secuencias, uno por HU.

@@ -1,8 +1,4 @@
-## Diagramas de Secuencia e Historias de Usuario
-
----
-
-### Diagrama de Secuencia 1 – HU001: Simular y Crear Solicitud de Préstamo
+## Diagrama de Secuencia 1 – HU001: Simular y Crear Solicitud de Préstamo
 **Historia de Usuario (HU001):** Como Cliente (persona natural), quiero poder simular diferentes opciones de préstamo y luego enviar una solicitud formal.  
 **Escenario:** El cliente ingresa monto y plazo, simula el préstamo y confirma para crear la solicitud.
 
@@ -10,7 +6,7 @@
 
 ---
 
-### Diagrama de Secuencia 2 – HU002: Monitorear el Estado de mi Solicitud de Préstamo
+## Diagrama de Secuencia 2 – HU002: Monitorear el Estado de mi Solicitud de Préstamo
 **Historia de Usuario (HU002):** Como Cliente (persona natural), quiero poder consultar el estado actual de mi solicitud de préstamo.  
 **Escenario:** El cliente consulta el estado de su solicitud y recibe notificación al actualizarse.
 
@@ -18,7 +14,7 @@
 
 ---
 
-### Diagrama de Secuencia 3 – HU003: Gestionar la Aprobación y Firma del Préstamo
+## Diagrama de Secuencia 3 – HU003: Gestionar la Aprobación y Firma del Préstamo
 **Historia de Usuario (HU003):** Como Cliente (persona natural), quiero poder revisar y firmar digitalmente el contrato de préstamo aprobado.  
 **Escenario:** El cliente revisa el contrato, lo firma digitalmente y el préstamo pasa a estado activo con desembolso del dinero.
 

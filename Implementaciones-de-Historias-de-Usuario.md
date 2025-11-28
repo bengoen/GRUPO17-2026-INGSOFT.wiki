@@ -477,3 +477,123 @@ La vista `src/views/my_loans.ejs` se amplía para ofrecer el flujo de pago de la
 
 ---
 
+## HU006 – Consultar historial de pagos de mis cuotas (Historial + Comprobante simple)
+Esta HU se apoya en la integración con Transbank implementada en la HU de pagos de cuotas.
+
+### ¿Qué se agregó?
+- Un **servicio REST de backend** para consultar el historial de pagos por préstamo (`GET /api/payments/loans/:id`).
+- Una sección adicional en **“Mis Préstamos Activos”** (`/my-loans`) que, para cada préstamo:
+  - Permite expandir/contraer el “Historial de pagos” de cuotas.
+  - Muestra una tabla con:
+    - número de cuota pagada,
+    - monto,
+    - estado (Pagado / FAILED / INITIATED, etc.),
+    - fecha de creación del intento de pago,
+    - fecha/hora de pago efectivo (cuando esté autorizado).
+
+No se generan PDFs ni documentos descargables; el objetivo es un comprobante web simple dentro del prototipo.
+
+- **Dado** que estoy autenticado en el sitio y tengo al menos un préstamo en estado `ACTIVE` con una o más cuotas pagadas vía Transbank  
+- **Y** me encuentro en la pantalla **“Mis Préstamos Activos”** (`/my-loans`)  
+- **Cuando** hago clic en el enlace **“Ver historial de pagos”** de un préstamo  
+- **Entonces** se despliega una tabla bajo la tarjeta del préstamo que muestra, para cada cuota pagada:
+  - número de cuota,
+  - monto pagado,
+  - estado del pago (por ejemplo, `Pagado` para `AUTHORIZED`),
+  - fecha/hora de creación del pago,
+  - fecha/hora en que fue marcado como pagado (`paid_at`).  
+- **Y** puedo contraer nuevamente el historial haciendo clic otra vez en “Ver historial de pagos”.
+
+- **Dado** que estoy autenticado y tengo un préstamo activo sin pagos realizados aún  
+- **Cuando** ingreso a `/my-loans` y hago clic en **“Ver historial de pagos”** para ese préstamo  
+- **Entonces** se muestra un mensaje indicador como:
+  - “(Aún no se registran pagos para este préstamo.)”  
+- **Y** no se muestra ninguna tabla hasta que exista al menos un pago registrado.
+
+- **Dado** que estoy en `/my-loans` y existe un problema temporal al acceder al backend (por ejemplo, la base de datos no responde)  
+- **Cuando** hago clic en **“Ver historial de pagos”**  
+- **Entonces** aparece un mensaje de error en la sección del historial:
+  - “No se pudo cargar el historial de pagos.”  
+- **Y** el resto de la información de cuotas y del préstamo se mantiene visible.
+
+#### Endpoints y vistas clave
+- **Ruta**: `GET /api/payments/loans/:id`  
+- **Descripción**: devuelve todos los registros de la tabla `loan_installment_payments` asociados a un préstamo (`loan_request_id = :id`).
+- **Respuesta (ejemplo)**:
+
+```jsonc
+[
+  {
+    "id": 10,
+    "loan_request_id": 1,
+    "installment": 3,
+    "amount": 87300,
+    "currency": "CLP",
+    "status": "AUTHORIZED",
+    "transbank_token": "abc123token_ws",
+    "transbank_buy_order": "LR1-I3-1732812345000",
+    "created_at": "2025-11-28T15:10:00.000Z",
+    "updated_at": "2025-11-28T15:10:15.000Z",
+    "paid_at": "2025-11-28T15:10:15.000Z"
+  }
+]
+```
+
+Para que exista historial, esta HU depende de los siguientes servicios previamente implementados:
+- `POST /api/payments/loans/:id/installments/next` – inicia el pago de la cuota más próxima (Webpay Plus).
+- `GET/POST /api/payments/commit` – confirma el pago retornado por Transbank y marca el registro como `AUTHORIZED`/`PAID`.
+
+#### Cambios en backend
+- Se añadió el siguiente handler al router de pagos:
+  - `GET /api/payments/loans/:id`
+    - Valida el `loanId`.
+    - Invoca `ensureInstallmentPaymentsTable()` para asegurar que la tabla `loan_installment_payments` exista.
+    - Consulta todos los registros para ese `loan_request_id`, ordenados por fecha de creación descendente y número de cuota.
+    - Devuelve el arreglo de pagos en formato JSON.
+
+La tabla `loan_installment_payments` es la misma que se utiliza en la HU de pagos con Transbank (no se modificó su estructura).
+
+#### Cambios en frontend
+- Para cada tarjeta de préstamo activo ahora se muestra:
+  - Botón existente **“Pagar próxima cuota”** (ya implementado en la HU de pagos).  
+  - Botón nuevo **“Ver historial de pagos”**, que al hacer clic:
+    - alterna la visibilidad del contenedor `#payments-{loanId}`,
+    - dispara la función `loadPaymentsHistory(loanId)` la primera vez que se muestra.
+- Se agregaron:
+  - Contenedor HTML para el historial:
+  ```html
+  <div id="payments-${r.id}" class="payments-box mt-2" style="display:none;"></div>
+  <button class="btn btn-link p-0 mt-1" onclick="togglePayments(${r.id})">
+    Ver historial de pagos
+  </button>
+  ```
+  - Funciones JS:
+    - `async function loadPaymentsHistory(id)`:
+      - Hace `fetch('/api/payments/loans/{id}')`.
+      - Muestra mensajes según haya datos, no haya pagos o exista error.
+      - Renderiza una tabla con columnas: **Cuota, Monto, Estado, Creado, Pagado**.
+    - `window.togglePayments = function (id) { ... }`:
+      - Controla el despliegue/ocultamiento de la sección de historial y llama a `loadPaymentsHistory(id)`.
+
+### Cómo usar HU006 desde la página
+1. **Levantar la aplicación**  
+   - Con Docker desde la carpeta `mi-proyecto-node-docker`:
+     ```bash
+     docker compose up --build
+     ```
+   - O localmente con Node.js y PostgreSQL configurado.
+2. **Crear un préstamo activo con al menos una cuota pagada**  
+   - Usar el flujo ya implementado:
+     - Simular préstamo y crear solicitud (HU001).
+     - Registrarse / loguearse (HU004).
+     - Aprobar solicitud (HU002) y firmar contrato (HU003) para pasar a estado `ACTIVE`.
+   - Desde `/my-loans`, usar “Pagar próxima cuota” para registrar al menos un pago exitoso vía Transbank (ambiente de integración).
+3. **Ver el historial de pagos**  
+   - Ir a `/my-loans` y localizar el préstamo activo.
+   - Hacer clic en **“Ver historial de pagos”**.
+   - Verificar que la tabla muestre las cuotas pagadas con su estado y fechas correspondientes.
+4. **Casos límite**  
+   - Probar con un préstamo sin pagos: se debería mostrar el mensaje “(Aún no se registran pagos para este préstamo.)”.
+   - Simular fallos desconectando la base de datos o alterando temporalmente la ruta para verificar la visualización de errores.
+
+---

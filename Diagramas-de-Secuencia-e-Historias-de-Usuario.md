@@ -47,4 +47,4 @@
 ## HU006: Consultar historial de pagos de mis cuotas (Historial + Comprobante simple)
 **Historia de Usuario (HU006):** Como solicitante con préstamos activos, quiero poder ver un historial claro de los pagos que he realizado sobre las cuotas de cada préstamo para validar que mis pagos se han aplicado correctamente y contar con un comprobante simple dentro del mismo portal.
 
-### Criterios de aceptación:
+### Criterios de Aceptación:

@@ -129,7 +129,7 @@ Este hito implementa el monitoreo del estado de las solicitudes de préstamo, in
 ## HU003 – Gestionar la Aprobación y Firma del Préstamo (Contrato + Firma Digital + Préstamos Activos)
 Esta HU implementa el flujo completo de formalización del préstamo: desde la revisión del contrato y la firma digital simulada, hasta la visualización de los préstamos activos y sus cuotas.
 
-## ¿Qué se agregó?
+### ¿Qué se agregó?
 - **Contrato web del préstamo**
   - Vista `GET /requests/:id/contract` donde el cliente puede revisar un contrato generado en base a la solicitud de préstamo.
   - El contrato incluye:

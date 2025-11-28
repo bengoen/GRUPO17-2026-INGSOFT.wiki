@@ -20,4 +20,24 @@
 
 <img width="720" height="459" alt="Diagrama HU003" src="https://github.com/user-attachments/assets/0ad5d7ce-c09e-42ac-aa33-1ef5002b5ede" />
 
+---
 
+## HU004: Registro, Autenticación y Gestión de Perfil
+**Historia de Usuario (HU004):** Como Solicitante, quiero crear una cuenta personal y autenticarme en la plataforma, para resguardar mi información privada y asegurar que solo yo pueda acceder a mi historial de solicitudes y préstamos.
+
+###Criterios de Aceptación:
+- Dado que soy un usuario nuevo en la plataforma, cuando completo el formulario de registro con mis datos personales y defino una contraseña, entonces el sistema almacena mi contraseña de forma encriptada (hash) y me inicia la sesión automáticamente.
+- Dado que ya poseo una cuenta registrada, cuando ingreso mi RUT y contraseña en el formulario de inicio de sesión, entonces el sistema valida mis credenciales y, si son correctas, me permite el acceso a mi zona privada.
+- Dado que me encuentro autenticado en el sistema, cuando accedo a la sección "Mi Cuenta", entonces puedo visualizar un resumen de mis datos de perfil y tengo la opción de cerrar mi sesión de forma segura.
+- Dado que he iniciado sesión con mi cuenta, cuando consulto las secciones de "Mis Solicitudes" o "Mis Préstamos Activos", entonces el sistema detecta mi identidad y filtra automáticamente los resultados para mostrar únicamente los registros que me pertenecen.
+
+---
+
+## HU005: Pago de Cuotas del Préstamo
+**Historia de Usuario (HU005):** Como Cliente, quiero pagar las cuotas asociadas a mi préstamo activo, para mantenerme al día y evitar atrasos.
+
+### Criterios de Aceptación:
+- Dado que tengo un préstamo activo, cuando accedo a la sección "Mis Préstamos Activos" y selecciono un préstamo, entonces puedo visualizar sus cuotas pendientes, incluyendo número de cuota, monto y fecha de vencimiento.
+- Dado que selecciono una cuota pendiente, cuando confirmo el pago indicando la fecha y el medio de pago, entonces el sistema registra esa cuota como “Pagada”.
+- Dado que una cuota es pagada después de su fecha de vencimiento, cuando registro ese pago, entonces el sistema calcula automáticamente un recargo por mora según una regla simple definida por el negocio (por ejemplo, un 2% del monto de la cuota).
+- Dado que he registrado el pago de una cuota, cuando vuelvo a revisar el estado del préstamo, entonces el sistema muestra esa cuota como “Pagada” y el saldo pendiente se actualiza correctamente.

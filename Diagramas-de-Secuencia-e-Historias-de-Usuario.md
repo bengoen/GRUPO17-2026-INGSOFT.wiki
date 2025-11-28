@@ -41,3 +41,10 @@
 - Dado que selecciono una cuota pendiente, cuando confirmo el pago indicando la fecha y el medio de pago, entonces el sistema registra esa cuota como “Pagada”.
 - Dado que una cuota es pagada después de su fecha de vencimiento, cuando registro ese pago, entonces el sistema calcula automáticamente un recargo por mora según una regla simple definida por el negocio (por ejemplo, un 2% del monto de la cuota).
 - Dado que he registrado el pago de una cuota, cuando vuelvo a revisar el estado del préstamo, entonces el sistema muestra esa cuota como “Pagada” y el saldo pendiente se actualiza correctamente.
+
+---
+
+## HU006: Consultar historial de pagos de mis cuotas (Historial + Comprobante simple)
+**Historia de Usuario (HU006):** Como solicitante con préstamos activos, quiero poder ver un historial claro de los pagos que he realizado sobre las cuotas de cada préstamo para validar que mis pagos se han aplicado correctamente y contar con un comprobante simple dentro del mismo portal.
+
+### Criterios de aceptación:

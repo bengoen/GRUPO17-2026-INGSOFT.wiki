@@ -1,4 +1,4 @@
-# Implementaciones: Historias de Usuario
+# Implementaciones de Historias de Usuario
 A continuación, presentamos todos los avances en la implementación de cada historia de usuario. Documentando qué se agregó y el uso práctico:
 
 ## HU001 – Simular Préstamo (React + Node + PostgreSQL)

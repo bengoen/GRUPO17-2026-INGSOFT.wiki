@@ -5,6 +5,7 @@ Se enlista a continuación toda la documentación del proyecto:
 * [Actores Relevantes](Actores-Relevantes)
 * [Diagrama de contexto](Diagrama-de-contexto)
 * [Diagramas de Secuencia e Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario)
+* [Implementaciones: Historias de Usuario](Implementaciones:-Historias-de-Usuario)
 * [Objetivos y Criterios de Éxito](Objetivos-y-Criterios-de-Éxito)
 * [Modelo de dominio](Modelo-de-dominio)
 

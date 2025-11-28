@@ -48,3 +48,7 @@
 **Historia de Usuario (HU006):** Como solicitante con préstamos activos, quiero poder ver un historial claro de los pagos que he realizado sobre las cuotas de cada préstamo para validar que mis pagos se han aplicado correctamente y contar con un comprobante simple dentro del mismo portal.
 
 ### Criterios de Aceptación
+- Dado que tengo uno o más préstamos activos, cuando accedo a la sección "Mis Préstamos" y selecciono un préstamo, entonces el sistema me muestra un historial de pagos asociados a sus cuotas, incluyendo número de cuota, monto pagado, fecha de pago y estado de la cuota.
+- Dado que estoy visualizando el historial de pagos de un préstamo, cuando selecciono un pago específico, entonces el sistema muestra un comprobante simple del pago, incluyendo número de cuota, fecha de pago y monto pagado.
+- Dado que un préstamo aún no posee pagos registrados, cuando accedo a su historial de pagos, entonces el sistema muestra un mensaje informativo indicando que todavía no existen pagos asociados a ese préstamo.
+- Dado que poseo múltiples préstamos en la plataforma, cuando cambio entre distintos préstamos dentro de la sección "Mis Préstamos", entonces el historial de pagos se actualiza mostrando únicamente los pagos correspondientes al préstamo seleccionado.

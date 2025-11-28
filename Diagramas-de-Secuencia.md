@@ -1,4 +1,4 @@
-## Diagramas de Secuencia
+## Diagramas de Secuencia e Historias de Usuario
 
 ---
 

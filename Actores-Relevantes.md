@@ -1,3 +1,5 @@
+# Actores Relevantes
+
 Encontramos:
 - **Producto**: Sistema de Préstamos Digitales.
 - **Entidades externas/Agentes**: 

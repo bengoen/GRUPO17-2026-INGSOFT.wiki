@@ -25,7 +25,7 @@
 ## HU004: Registro, Autenticación y Gestión de Perfil
 **Historia de Usuario (HU004):** Como Solicitante, quiero crear una cuenta personal y autenticarme en la plataforma, para resguardar mi información privada y asegurar que solo yo pueda acceder a mi historial de solicitudes y préstamos.
 
-###Criterios de Aceptación:
+### Criterios de Aceptación:
 - Dado que soy un usuario nuevo en la plataforma, cuando completo el formulario de registro con mis datos personales y defino una contraseña, entonces el sistema almacena mi contraseña de forma encriptada (hash) y me inicia la sesión automáticamente.
 - Dado que ya poseo una cuenta registrada, cuando ingreso mi RUT y contraseña en el formulario de inicio de sesión, entonces el sistema valida mis credenciales y, si son correctas, me permite el acceso a mi zona privada.
 - Dado que me encuentro autenticado en el sistema, cuando accedo a la sección "Mi Cuenta", entonces puedo visualizar un resumen de mis datos de perfil y tengo la opción de cerrar mi sesión de forma segura.

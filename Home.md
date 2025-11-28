@@ -1,7 +1,7 @@
 # Wiki Grupo 12 - INF236
 
 ## Documentación del proyecto
-En este proyecto se encontrarán los siguientes items:
+Se enlista a continuación toda la documentación del proyecto:
 * [Actores relevantes](Actores-relevantes)
 * [Diagrama de contexto](Diagrama-de-contexto)
 * [Diagramas de Secuencia e Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario)

@@ -234,7 +234,6 @@ Esta HU agrega un flujo de autenticación básico para solicitantes, con registr
 1. El usuario se registra en `/register` → queda logueado.
 2. Entra a **“Mi Cuenta”** (`/login`) → ve sus datos.
 3. En **“Mis Solicitudes”** y **“Mis Préstamos”** ve solo su información privada.
-```
 
 ---
 

@@ -213,7 +213,7 @@ Esta HU implementa el flujo completo de formalización del préstamo: desde la r
 ## HU004 – Registro e Inicio de Sesión (Register/Login + Mi Cuenta)
 Esta HU agrega un flujo de autenticación básico para solicitantes, con registro usando RUT y contraseña, una sección **“Mi Cuenta”** y la integración de identidad.
 
-### ¿Qué se implementó?
+### ¿Qué se agregó?
 - **Contraseñas seguras:**  
   - Se usa `bcryptjs` para hashear contraseñas en la tabla `applicants`.
 - **Registro (`/register`):**

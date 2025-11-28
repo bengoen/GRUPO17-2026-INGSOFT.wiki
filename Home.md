@@ -2,7 +2,6 @@
 
 ## Documentación del proyecto
 En este proyecto se encontrarán los siguientes items:
-* [Objetivos y criterios de éxito](#objetivos-y-criterios-de-éxito)
 * [Actores relevantes](Actores-relevantes)
 * [Diagrama de contexto](Diagrama-de-contexto)
 * [Diagramas de Secuencia e Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario)

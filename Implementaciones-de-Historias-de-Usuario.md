@@ -237,10 +237,10 @@ Esta HU agrega un flujo de autenticación básico para solicitantes, con registr
 
 ---
 
-# HU005 – Pago de Cuotas con Transbank (Webpay Plus + Node.js + PostgreSQL)
+## HU005 – Pago de Cuotas con Transbank (Webpay Plus + Node.js + PostgreSQL)
 Esta HU agrega el flujo de **pago de la cuota más próxima** de cada préstamo activo utilizando **Transbank Webpay Plus** en ambiente de integración, integrado con la página existente de **“Mis Préstamos Activos”**.
 
-## ¿Qué se agregó?
+### ¿Qué se agregó?
 - **Integración con Transbank Webpay Plus (SDK oficial):**
   - Se incorpora la dependencia `transbank-sdk` (versión `^6.1.0`) al proyecto Node.js.
   - Se configura una transacción Webpay Plus en ambiente de **integración** usando los códigos de comercio y API keys de integración (`IntegrationCommerceCodes.WEBPAY_PLUS`, `IntegrationApiKeys.WEBPAY`), con posibilidad de override vía variables de entorno:
@@ -330,7 +330,7 @@ Esta HU agrega el flujo de **pago de la cuota más próxima** de cada préstamo 
       }
       ```
 
-### Archivos modificados/agregados
+#### Archivos modificados/agregados
 - **Backend**
   - `package.json`  
     - Se agrega dependencia: `"transbank-sdk": "^6.1.0"`.
@@ -358,7 +358,7 @@ Esta HU agrega el flujo de **pago de la cuota más próxima** de cada préstamo 
   - `src/views/payment_result.ejs` **(nuevo)**  
     - Pantalla de confirmación de pago de cuota vía Transbank.
 
-### Endpoints y Vistas Clave
+#### Endpoints y Vistas Clave
 La vista `src/views/my_loans.ejs` se amplía para ofrecer el flujo de pago de la cuota más próxima desde la sección de **préstamos activos**.
 
 - **Botón “Pagar próxima cuota” en cada préstamo activo**
@@ -432,7 +432,7 @@ La vista `src/views/my_loans.ejs` se amplía para ofrecer el flujo de pago de la
     - Incluye un enlace claro para volver a `/my-loans`.
     - Presenta un bloque colapsable con el JSON completo de la respuesta de Transbank para depuración.
 
-## Cómo usar la HU desde la página
+### Cómo usar la HU desde la página
 1. **Levantar la aplicación** (igual que en HU anteriores)
    - Con Docker (recomendado):
      ```bash
@@ -468,7 +468,7 @@ La vista `src/views/my_loans.ejs` se amplía para ofrecer el flujo de pago de la
      - Muestra la pantalla `payment_result.ejs` con el resultado.
    - Desde esa pantalla, se puede regresar a `/my-loans` para ver el estado actualizado de las cuotas (la cuota pagada ya no se ofrecerá como “próxima cuota”).
 
-## Notas
+### Notas
 - La integración está preparada para **ambiente de integración de Transbank** por defecto, lo que permite probar el flujo con los datos de prueba oficiales.
 - Si se configuran valores productivos (`TB_ENV=PROD`, `TB_COMMERCE_CODE`, `TB_API_KEY`), el mismo código puede utilizarse para ambiente productivo (previa configuración y validación con Transbank).
 - El diseño del flujo garantiza que **siempre se paga la cuota más próxima pendiente** de un préstamo activo, incluso si el usuario intenta pagar varias veces:

@@ -121,7 +121,7 @@ Este hito implementa el monitoreo del estado de las solicitudes de préstamo, in
   - El worker procesa las notificaciones y genera NOTIFICATION_SENT.
   - El usuario puede revisar todo el historial en /api/loan-requests/:id/timeline o en la vista /requests/:id.
 
-#### Notas
+### Notas
   - El worker se ejecuta cada 5 segundos y maneja hasta 20 notificaciones pendientes por ciclo.
   - El flujo es completamente autónomo y extensible para nuevos canales (SMS, push, etc).
 
@@ -208,3 +208,25 @@ Esta HU implementa el flujo completo de formalización del préstamo: desde la r
 4. Entrar a **“Mis Solicitudes”** (`/requests`), abrir la solicitud (`/requests/:id`) y usar el botón **“Revisar y firmar contrato”** para ir a `/requests/:id/contract`.  
 5. Revisar el contrato, continuar a firma digital y confirmar con el código simulado para que el préstamo pase a estado `ACTIVE`.  
 6. Ir a **“Mis Préstamos Activos”** (`/my-loans`) para ver las tarjetas de los préstamos activos y, si se desea, desplegar el detalle de cuotas mediante el botón **“Ver detalle”**.
+
+
+## HU004 – Registro e Inicio de Sesión (Register/Login + Mi Cuenta)
+Esta HU agrega un flujo de autenticación básico para solicitantes, con registro usando RUT y contraseña, una sección **“Mi Cuenta”** y la integración de identidad.
+
+### ¿Qué se implementó?
+- **Contraseñas seguras:**  
+  - Se usa `bcryptjs` para hashear contraseñas en la tabla `applicants`.
+- **Registro (`/register`):**
+  - Formulario con contraseña y validación.
+  - Guarda `applicantId` y `nationalId` en `localStorage` para auto-login.
+- **Inicio de sesión y Mi Cuenta (`/login`):**
+  - **Login:** Valida RUT y contraseña contra el hash.
+  - **Mi Cuenta:** Si ya hay sesión (`localStorage`), muestra el perfil del usuario y botón de "Cerrar sesión".
+- **Integración con Solicitudes y Préstamos:**
+  - Las vistas `requests.ejs` y `my_loans.ejs` ahora detectan automáticamente el usuario logueado (desde `localStorage`) para filtrar la información y mostrar solo lo que corresponde a ese usuario.
+
+### Flujo HU004 cubierto
+1. El usuario se registra en `/register` → queda logueado.
+2. Entra a **“Mi Cuenta”** (`/login`) → ve sus datos.
+3. En **“Mis Solicitudes”** y **“Mis Préstamos”** ve solo su información privada.
+```

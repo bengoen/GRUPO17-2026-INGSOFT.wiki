@@ -33,7 +33,7 @@ Se clasifica cada HU como: `Implementado`, `Parcialmente implementado` o `No imp
 - **Flujo end-to-end:** Funcional desde simulación hasta pago de cuotas e historial
 - **Ambiente técnico:** Node.js + Express + PostgreSQL + React + Docker + Transbank SDK
 
-### Limitaciones técnicas (no funcionales, sino de robustez)
+### Limitaciones técnicas
 - Autenticación sin sesión robusta en servidor 
 - Firma digital simulada (no integración real con tercero)
 - Transbank en ambiente de integración solamente (no producción)

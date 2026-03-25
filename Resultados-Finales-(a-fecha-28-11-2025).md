@@ -1,4 +1,4 @@
-
+# Resultados Finales (a fecha 28/11/2025, al terminar A&DSW)
 
 ## 1. ¿Qué logramos implementar? (visión general)
 

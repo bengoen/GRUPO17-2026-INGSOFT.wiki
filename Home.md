@@ -17,3 +17,4 @@ Se enlista a continuación toda la documentación del proyecto:
 * [Video de la presentación del proyecto](https://aula.usm.cl/mod/resource/view.php?id=6926137)
 
 ### INF225 - Ingeniería de Software
+* [Autoevaluación](Autoevaluación)

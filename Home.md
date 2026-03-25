@@ -12,6 +12,7 @@ Se enlista a continuación toda la documentación del proyecto:
 * [Implementaciones de Historias de Usuario](Implementaciones-de-Historias-de-Usuario)
 * [Modelo de dominio](Modelo-de-dominio)
 * [Objetivos y Criterios de Éxito](Objetivos-y-Criterios-de-Éxito)
+* [Resultados Finales (a fecha 28/11/2025)](Resultados-Finales-(a-fecha-28-11-2025))
 
 * [PPTs del ramo](https://aula.usm.cl/course/view.php?id=53431&section=2)
 * [Video de la presentación del proyecto](https://aula.usm.cl/mod/resource/view.php?id=6926137)

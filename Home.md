@@ -1,7 +1,11 @@
 # Wiki Grupo 12 - INF236
 
 ## Documentación del proyecto
+Nota: La información contenida acá está organizada según en qué ramos se trabajó. Si un punto está repetido en ambos ramos, significa que se empezó a trabajar en Análisis y Diseño de Software y se luego retomó en Ingeniería de Software.
+
 Se enlista a continuación toda la documentación del proyecto:
+
+### INF236 - Análisis y Diseño de Software
 * [Actores Relevantes](Actores-Relevantes)
 * [Diagrama de contexto](Diagrama-de-contexto)
 * [Diagramas de Secuencia e Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario)
@@ -11,3 +15,5 @@ Se enlista a continuación toda la documentación del proyecto:
 
 * [PPTs del ramo](https://aula.usm.cl/course/view.php?id=53431&section=2)
 * [Video de la presentación del proyecto](https://aula.usm.cl/mod/resource/view.php?id=6926137)
+
+### INF225 - Ingeniería de Software

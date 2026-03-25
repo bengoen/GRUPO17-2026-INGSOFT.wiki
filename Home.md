@@ -20,6 +20,6 @@ Se enlistan, además:
 * [Video de la presentación del proyecto](https://aula.usm.cl/mod/resource/view.php?id=6926137)
 
 ### INF225 - Ingeniería de Software
-* [Autoevaluación](Autoevaluación)
+* [Autoevaluación (SEMAT)](Autoevaluación-(SEMAT))
 * [Revisión del estado de los requisitos del proyecto base](Revisión-del-estado-de-los-requisitos-del-proyecto-base)
 * [Tres Alphas prioritarias y medidas concretas](Tres-Alphas-prioritarias)

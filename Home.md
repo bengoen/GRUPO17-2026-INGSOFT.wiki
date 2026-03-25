@@ -1,4 +1,4 @@
-# Wiki Grupo 12 - INF236
+# Wiki de trabajo - Grupo 17 - INF225
 
 ## Documentación del proyecto
 Nota: La información contenida acá está organizada según en qué ramos se trabajó. Si un punto está repetido en ambos ramos, significa que se empezó a trabajar en Análisis y Diseño de Software y se luego retomó en Ingeniería de Software.

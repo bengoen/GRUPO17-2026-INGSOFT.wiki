@@ -3,9 +3,9 @@
 ## Criterio utilizado
 
 La revisión se basa en los requisitos trazables desde:
-1. El repositorio actual (`GRUPO12-2025-PROYINF/mi-proyecto-node-docker`)
-2. La wiki del proyecto (página "Implementaciones de Historias de Usuario")
-3. README históricos y documentación acumulada
+1. El repositorio actual (`GRUPO12-2025-PROYINF/mi-proyecto-node-docker`).
+2. La [Wiki](https://github.com/bengoen/GRUPO17-2026-INGSOFT/wiki) del proyecto (página "[Implementaciones de Historias de Usuario](https://github.com/bengoen/GRUPO17-2026-INGSOFT/wiki/Implementaciones-de-Historias-de-Usuario)").
+3. README históricos y documentación acumulada.
 
 Se clasifica cada HU como: `Implementado`, `Parcialmente implementado` o `No implementado`.
 

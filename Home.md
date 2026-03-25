@@ -19,3 +19,4 @@ Se enlista a continuación toda la documentación del proyecto:
 ### INF225 - Ingeniería de Software
 * [Autoevaluación](Autoevaluación)
 * [Revisión del estado de los requisitos del proyecto base](Revisión-del-estado-de-los-requisitos-del-proyecto-base)
+* [Tres Alphas prioritarias y medidas concretas](Tres-Alphas-prioritarias)

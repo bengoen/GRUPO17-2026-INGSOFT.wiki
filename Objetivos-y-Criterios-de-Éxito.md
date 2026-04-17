@@ -1,7 +1,7 @@
 # Objetivos y Criterios de Éxito
 **NOTA**: Esta página se divide en dos secciones: 
 - [Objetivo actualizado del producto](Objetivos-y-Criterios-de-Éxito#objetivo-actualizado-del-producto)
-- [Definición Original del Objetivo](Objetivos-y-Criterios-de-Éxito#definición-original---inf236-semestre-anterior)
+- [Definición original del objetivo](Objetivos-y-Criterios-de-Éxito#definición-original---inf236-semestre-anterior)
 
 El [Análisis del Cumplimiento de los Objetivos del Proyecto](Análisis-del-Cumplimiento-de-los-Objetivos-del-Proyecto) está realizado en base a la definición original del objetivo, es decir, aquella que se hizo en **Análisis y Diseño de Software**.
 

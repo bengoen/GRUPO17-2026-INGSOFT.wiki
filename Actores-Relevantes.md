@@ -1,4 +1,4 @@
-# Actores relevantes
+# Actores Relevantes (A&DSW, 2025-1)
 
 ## Criterio de identificación
 
@@ -10,7 +10,7 @@ Para este artefacto se consideran como actores relevantes:
 
 No se considera al producto mismo como actor; el producto es el sistema analizado.
 
-## Actores actualizados
+# Actores Relevantes (Ingeniería de Software (2025-2)
 
 | Actor | Tipo | Rol en el sistema | Estado segun evidencia |
 | --- | --- | --- | --- |

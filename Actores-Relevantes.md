@@ -10,7 +10,7 @@ Para este artefacto se consideran como actores relevantes:
 
 No se considera al producto mismo como actor; el producto es el sistema analizado.
 
-# Actores Relevantes (Ingeniería de Software (2025-2)
+# Actores Relevantes (Ingeniería de Software, 2026-1)
 
 | Actor | Tipo | Rol en el sistema | Estado segun evidencia |
 | --- | --- | --- | --- |

@@ -1,4 +1,4 @@
-# 1c. Alcance actual del producto ("as-is")
+# Alcance actual del producto ("as-is")
 
 ## Criterio de clasificación
 

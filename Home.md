@@ -6,7 +6,7 @@ Nota: La información contenida acá está organizada según en qué ramos se tr
 Se enlista a continuación toda la documentación del proyecto:
 
 ### INF236 - Análisis y Diseño de Software
-* [Actores Relevantes](Actores-Relevantes)
+* [Actores Relevantes](Actores-Relevantes#actores-relevantes-ingeniería-de-software-2026-1)
 * [Diagrama de contexto](Diagrama-de-contexto)
 * [Diagramas de Secuencia e Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario)
 * [Implementaciones de Historias de Usuario](Implementaciones-de-Historias-de-Usuario)

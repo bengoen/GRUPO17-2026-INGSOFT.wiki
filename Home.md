@@ -27,7 +27,7 @@ Se enlistan, además:
 * [Modelo de dominio](Modelo-de-dominio)
 * [Objetivos y Criterios de Éxito](Objetivos-y-Criterios-de-Éxito)
 * [Revisión del estado de los requisitos del proyecto base](Revisión-del-estado-de-los-requisitos-del-proyecto-base)
-* [Tablero de Alcance](Tablero-de-Alcance)
+* [Tablero de Alcance (as-is + to-be)](ablero-de-Alcance-(as%E2%80%90is---to%E2%80%90be))
 * [Tres Alphas prioritarias y medidas concretas](Tres-Alphas-prioritarias)
 
 Se enlistan, además:

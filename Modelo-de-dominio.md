@@ -6,8 +6,12 @@ Con correcciones aplicadas que se especificaron por el ayudante.
 
 # Modelo de dominio (Ingeniería de Software, 2026-1)
 <figure>
-  <img width="761" height="494" alt="image" src="https://github.com/user-attachments/assets/4cd5b2bf-5b2c-49b9-8614-840717038da9"/>
+  <img width="762" height="485" alt="image" src="https://github.com/user-attachments/assets/2216cf6a-8046-4a90-974f-d4f466549926" />
 </figure>
 
 ## ¿Qué se cambió?
-1. **Incorporación del campo `Hisorial Laboral` a ´Cliente´**: 
+1. Mejoras en el lenguaje de negocios utilizado.
+1. **Incorporación del campo `Hisorial Laboral` a `Cliente`**
+2. Adición del campo **contrato** a `Préstamo`
+3. Adición del campo **solicitante** a `Simulación`
+4. Cambios en `Solicitud`: Eliminación del campo **tipo** y adición de los campos **solicitante** y **simulación-asociada**

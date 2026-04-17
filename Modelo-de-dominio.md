@@ -5,3 +5,8 @@ Con correcciones aplicadas que se especificaron por el ayudante.
 </figure>
 
 # Modelo de dominio (Ingeniería de Software, 2026-1)
+<figure>
+  <img width="761" height="494" alt="image" src="https://github.com/user-attachments/assets/4cd5b2bf-5b2c-49b9-8614-840717038da9"/>
+</figure>
+
+## ¿Qué se cambió?

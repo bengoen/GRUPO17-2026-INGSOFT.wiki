@@ -23,3 +23,7 @@ Se enlistan, además:
 * [Autoevaluación (SEMAT)](Autoevaluación-(SEMAT))
 * [Revisión del estado de los requisitos del proyecto base](Revisión-del-estado-de-los-requisitos-del-proyecto-base)
 * [Tres Alphas prioritarias y medidas concretas](Tres-Alphas-prioritarias)
+
+Se enlistan, además:
+* [PPTs del ramo](https://aula.usm.cl/mod/folder/view.php?id=7255494)
+* [Video del cliente](https://aula.usm.cl/mod/resource/view.php?id=7623495)

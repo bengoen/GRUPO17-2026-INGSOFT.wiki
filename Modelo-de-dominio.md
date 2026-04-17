@@ -20,7 +20,7 @@ Con correcciones aplicadas que se especificaron por el ayudante.
 ## ¿Por qué se hicieron estos cambios?
 1. Si bien son cambios sutiles, el nuevo lenguaje utilizado explica de mucho mejor forma el funcionamiento del sistema tal como está actualmente.
 2. Porque, por sí solo, el `Historial Laboral` no aporta nada, requiere de la existencia de un `Cliente` para tener sentido... Por esta razón, resultaba más conveniente incorporar la categoría entera dentro de `Cliente`.
-3. Porque dentro de los [Actores Relevantes](Actores-Relevantes) incorporamos a servicios externos como **Servicio de firma digital** y **Servicio de verificación de identidad**. En base a lo anterior, resulta coherente la adición un campo **contrato**, que dicte toda la normativa legal para poder optar definitivamente al `Préstamo`.
+3. Porque dentro de los [Actores Relevantes](Actores-Relevantes) incorporamos a servicios externos como **Servicio de firma digital** y **Servicio de verificación de identidad**. En base a lo anterior, justificamos la decisión no solo porque la adición un campo **contrato**, que dicte toda la normativa legal para poder optar definitivamente al `Préstamo` resulta coherente; sino porque además de esta manera el modelo de dominio puede integrar de mejor manera a los [Actores Relevantes](Actores-Relevantes).
 4. Porque en la lógica del negocio es importante mantener identificada a la persona responsable de crear la `Simulación`, de este modo, en caso de cualquier percance, siempre se podrán realizar auditorías internas.
 5. Vamos por partes:
 - Eliminación del campo **tipo**: Porque la plataforma está hecha para hacer un solo **tipo** de solicitud: La relativa a la obtención de un préstamo. En base a esto, no tiene sentido la categoría **tipo**.

@@ -1,6 +1,6 @@
 # Análisis del Cumplimiento de los Objetivos del Proyecto (Al Cierre de 2025)
 
-Este documento presenta una breve comparación de los objetivos definidos al iniciar el proyecto con respecto a lo efectivamente logrado en el desarrollo del producto **Tu Préstamo Digital** durante el periodo 2025-2.
+Se presenta a continuación una breve comparación de los objetivos definidos al iniciar el proyecto con respecto a lo efectivamente logrado en el desarrollo del producto **Tu Préstamo Digital** durante el periodo 2025-2.
 
 ## Resumen de Cumplimiento de Objetivos de Negocio (Producto)
 

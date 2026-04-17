@@ -1,4 +1,7 @@
-# 1a. Objetivo del proyecto
+# Objetivos y Criterios de Éxito
+**NOTA**: Esta página se divide en dos secciones: 
+- [Objetivo actualizado del producto](Objetivo actualizado del producto)
+- [Definición Original del Objetivo](Definición Original - INF236 (Semestre Anterior))
 
 ## Objetivo actualizado del producto
 
@@ -12,7 +15,7 @@ Consolidar **Tu Prestamo Digital** como una plataforma web de punta a punta para
 4. **Cerrar las brechas entre prototipo e integración real**, especialmente en verificacion de identidad, evaluación de riesgo, firma digital, notificaciones y control de acceso.
 5. **Mejorar la seguridad y confiabilidad del servicio**, de modo que la información privada del solicitante y las operaciones sensibles no dependan de mecanismos de sesión simulados o de integraciones incompletas.
 
-## Justificación de la actualizacion
+## Justificación de la actualización
 
 - El objetivo heredado del proyecto estaba centrado en agilizar la aprobación y digitalizar la solicitud de prestamos; sin embargo, el código actual evidencia que el producto ya cubre también las partes de **contrato**, **préstamos activos**, **pagos** e **historial de pagos**.
 - La Wiki 2026 y los Issues muestran que el cliente introdujo o reforzó requerimientos asociados a **pago de cuotas**, **historial/comprobante**, **notificaciones**, **firma digital** y **privacidad del solicitante**, por lo que el objetivo ya no puede describirse solo como un simulador o un registrador de solicitudes.

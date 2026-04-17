@@ -29,8 +29,3 @@ No se considera al producto mismo como actor; el producto es el sistema analizad
 - Se **mantienen** los sistemas externos definidos por la documentacion 2026 porque siguen siendo parte del alcance esperado, aunque varios de ellos solo aparezcan como simulacion o aun no tengan integracion real.
 - Se **incorpora Transbank** como actor relevante obligatorio, ya que el codigo actual si evidencia una integracion concreta con Webpay Plus para el pago de cuotas.
 
-## Formula breve para el tablero
-
-- **Actor principal:** Solicitante / Cliente.
-- **Actor interno relevante:** Analista o ejecutivo de evaluacion crediticia.
-- **Actores externos relevantes:** verificacion de identidad, evaluador de riesgo, firma digital, plataforma de notificaciones y Transbank Webpay Plus.

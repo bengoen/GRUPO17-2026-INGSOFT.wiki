@@ -1,4 +1,4 @@
-# Análisis del Cumplimiento de los Objetivos del Proyecto (Al Cierre 2025)
+# Análisis del Cumplimiento de los Objetivos del Proyecto (Al Cierre de 2025)
 
 Este documento presenta una breve comparación de los objetivos definidos al iniciar el proyecto con respecto a lo efectivamente logrado en el desarrollo del producto **Tu Préstamo Digital** durante el periodo 2025-2.
 
@@ -7,7 +7,7 @@ Este documento presenta una breve comparación de los objetivos definidos al ini
 | Objetivo Original (2025) | Resultado a Diciembre 2025 | Estado |
 | :--- | :--- | :---: |
 | **Reducir tiempo de aprobación a < 24 hrs.** | Se logró un flujo automatizado de punta a punta. La aprobación técnica es instantánea en el prototipo. | Logrado |
-| **Disminuir costo operativo en un 30%.** | Se logró la digitalización total al momento de la simulación, contrato y pagos, eliminando la carga manual administrativa. | **Logrado** |
+| **Disminuir costo operativo en un 30%.** | Se logró la digitalización total al momento de la simulación, contrato y pagos, eliminando la carga manual administrativa. | Logrado |
 | **Incrementar participación de mercado (+40%).** | Se logró que la plataforma sea 100% funcional y competitiva técnicamente, el despliegue comercial es posible, pero aún no se ha realizado. | Logro Parcial |
 | **Alcanzar NPS > 50.** | Se lograron finalizar la UX: Funciona óptimamente a través de un simulador React; y el portal de autogestión e historial de pagos transparente... Si bien en escenarios de prueba el producto responde adecuadamente, carecemos de pruebas en escenarios reales. | Logro Parcial |
 
@@ -42,6 +42,6 @@ A continuación se detallan las funcionalidades clave desarrolladas que dan cump
 
 ## Conclusión
 
-El proyecto ha evolucionado exitosamente de un prototipo funcional a un **producto operable**. Se ha cubierto satisfactoriamente el ciclo de vida del préstamo (Simulación → Solicitud → Aprobación → Firma → Pago). La base técnica es sólida y permite que para el trabajo que viene para **Ingeniería de Software**, el foco se traslade desde la implementación de requerimientos del cliente hacia la seguridad, la integración real y la robustez industrial del producto.
+El proyecto ha evolucionado exitosamente **de un prototipo funcional a un producto operable**. Se ha cubierto satisfactoriamente el ciclo de vida del préstamo, partiendo desde la simulación para culminar con el pago. La base técnica es sólida y permite que para el trabajo que viene para Ingeniería de Software, el foco se traslade **desde la implementación de requerimientos del cliente hacia la seguridad, la integración real y la robustez industrial del producto**.
 
 ---

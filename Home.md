@@ -20,6 +20,7 @@ Se enlistan, además:
 * [Video de la presentación del proyecto](https://aula.usm.cl/mod/resource/view.php?id=6926137)
 
 ### INF225 - Ingeniería de Software
+* [Actores Relevantes](Actores-Relevantes)
 * [Análisis del Cumplimiento de los Objetivos del Proyecto](Análisis-del-Cumplimiento-de-los-Objetivos-del-Proyecto)
 * [Autoevaluación (SEMAT)](Autoevaluación-(SEMAT))
 * [Diagrama de contexto](Diagrama-de-contexto)

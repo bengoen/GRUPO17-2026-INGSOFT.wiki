@@ -112,7 +112,7 @@ Este tablero refleja **lo que realmente existe en el repositorio hoy**, no lo qu
 El producto actual ya cubre el **flujo principal del préstamo digital** desde la simulación hasta el pago de cuotas, pero varias capacidades clave siguen siendo **parciales** por depender de simulaciones, trabajo manual o ausencia de integraciones externas reales. En consecuencia, el "as-is" no es un sistema vacío ni solo un diseño: es un **prototipo funcional avanzado**, con fortalezas claras en trazabilidad y pagos, pero aún con brechas relevantes para cerrar el alcance esperado del negocio.
 
 
-# 1d. Definición del nuevo alcance del producto ("to-be")
+# Definición del nuevo alcance del producto ("to-be")
 
 ## Criterio de definición
 

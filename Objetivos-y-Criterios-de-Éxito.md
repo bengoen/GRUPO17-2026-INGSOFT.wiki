@@ -2,25 +2,24 @@
 
 ## Objetivo actualizado del producto
 
-Consolidar **Tu Prestamo Digital** como una plataforma web de punta a punta para la gestion de prestamos de consumo, capaz de soportar el ciclo principal del solicitante desde el **registro**, la **simulacion** y la **creacion de solicitudes**, hasta el **seguimiento del estado**, la **formalizacion del contrato**, la **gestion de prestamos activos**, el **pago de cuotas** y la **consulta del historial de pagos**, incorporando en la nueva etapa del proyecto las integraciones externas y controles pendientes necesarios para evolucionar desde un prototipo funcional hacia un producto operable y trazable.
+Consolidar **Tu Prestamo Digital** como una plataforma web de punta a punta para la gestión de prestamos de consumo, capaz de soportar el ciclo principal del solicitante desde el **registro**, la **simulación** y la **creación de solicitudes**, hasta el **seguimiento del estado**, la **formalizacion del contrato**, la **gestión de prestamos activos**, el **pago de cuotas** y la **consulta del historial de pagos**, incorporando en la nueva etapa del proyecto las integraciones externas y controles pendientes necesarios para evolucionar desde un prototipo funcional hacia un producto operable y trazable.
 
 ## Objetivos especificos derivados del estado actual y de los nuevos requerimientos
 
-1. **Digitalizar el flujo completo del cliente solicitante** en un unico canal web, reduciendo la dependencia de procesos presenciales o fragmentados.
-2. **Asegurar trazabilidad del ciclo del prestamo** mediante estados, eventos y notificaciones, de forma que el solicitante pueda entender el avance de su solicitud y de su credito activo.
-3. **Extender el valor del producto mas alla de la aprobacion**, incorporando capacidades de post-desembolso como pago de cuotas, consulta de cuotas futuras e historial de pagos.
-4. **Cerrar las brechas entre prototipo e integracion real**, especialmente en verificacion de identidad, evaluacion de riesgo, firma digital, notificaciones y control de acceso.
-5. **Mejorar la seguridad y confiabilidad del servicio**, de modo que la informacion privada del solicitante y las operaciones sensibles no dependan de mecanismos de sesion simulados o de integraciones incompletas.
+1. **Digitalizar el flujo completo del cliente solicitante** en un único canal web, reduciendo la dependencia de procesos presenciales o fragmentados.
+2. **Asegurar trazabilidad del ciclo del préstamo** mediante estados, eventos y notificaciones, de forma que el solicitante pueda entender el avance de su solicitud y de su crédito activo.
+3. **Extender el valor del producto mas allá de la aprobación**, incorporando capacidades de post-desembolso como pago de cuotas, consulta de cuotas futuras e historial de pagos.
+4. **Cerrar las brechas entre prototipo e integración real**, especialmente en verificacion de identidad, evaluación de riesgo, firma digital, notificaciones y control de acceso.
+5. **Mejorar la seguridad y confiabilidad del servicio**, de modo que la información privada del solicitante y las operaciones sensibles no dependan de mecanismos de sesión simulados o de integraciones incompletas.
 
-## Justificacion de la actualizacion
+## Justificación de la actualizacion
 
-- El objetivo heredado del proyecto estaba centrado en agilizar la aprobacion y digitalizar la solicitud de prestamos; sin embargo, el codigo actual evidencia que el producto ya cubre tambien **contrato**, **prestamos activos**, **pagos** e **historial de pagos**.
-- La Wiki 2026 y los Issues muestran que el cliente introdujo o reforzo requerimientos asociados a **pago de cuotas**, **historial/comprobante**, **notificaciones**, **firma digital** y **privacidad del solicitante**, por lo que el objetivo ya no puede describirse solo como un simulador o un registrador de solicitudes.
-- El analisis del repositorio muestra una brecha importante entre lo documentado y lo realmente integrado: varias capacidades existen como **mock** o implementacion parcial. Por ello, el objetivo actualizado incorpora explicitamente la evolucion desde un flujo funcional de demostracion hacia un flujo robusto, integrado y controlado.
+- El objetivo heredado del proyecto estaba centrado en agilizar la aprobación y digitalizar la solicitud de prestamos; sin embargo, el código actual evidencia que el producto ya cubre también las partes de **contrato**, **préstamos activos**, **pagos** e **historial de pagos**.
+- La Wiki 2026 y los Issues muestran que el cliente introdujo o reforzó requerimientos asociados a **pago de cuotas**, **historial/comprobante**, **notificaciones**, **firma digital** y **privacidad del solicitante**, por lo que el objetivo ya no puede describirse solo como un simulador o un registrador de solicitudes.
+- El análisis del repositorio muestra una brecha importante entre lo documentado y lo realmente integrado: varias capacidades existen como **mock** o implementación parcial. Por ello, el objetivo actualizado incorpora explícitamente la evolución desde un flujo funcional de demostración hacia un flujo robusto, integrado y controlado.
 
 ---
 ## Definición Original - INF236 (Semestre Anterior)
-
 
 ##Objetivos y Criterios de Éxito
 Se distinguen dos tipos de objetivos: los del **Producto**, que se enfocan en el valor que la solución aportará al negocio y los del **Proyecto**, que se centran en la ejecución exitosa de la solución.

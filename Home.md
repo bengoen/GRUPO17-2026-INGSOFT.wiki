@@ -6,7 +6,7 @@ Nota: La información contenida acá está organizada según en qué ramos se tr
 Se enlista a continuación toda la documentación del proyecto:
 
 ### INF236 - Análisis y Diseño de Software
-* [Actores Relevantes](Actores-Relevantes#actores-relevantes-ingeniería-de-software-2026-1)
+* [Actores Relevantes](Actores-Relevantes)
 * [Diagrama de contexto](Diagrama-de-contexto)
 * [Diagramas de Secuencia e Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario)
 * [Implementaciones de Historias de Usuario](Implementaciones-de-Historias-de-Usuario)
@@ -20,7 +20,7 @@ Se enlistan, además:
 * [Video de la presentación del proyecto](https://aula.usm.cl/mod/resource/view.php?id=6926137)
 
 ### INF225 - Ingeniería de Software
-* [Actores Relevantes](Actores-Relevantes)
+* [Actores Relevantes](Actores-Relevantes#actores-relevantes-ingeniería-de-software-2026-1)
 * [Análisis del Cumplimiento de los Objetivos del Proyecto](Análisis-del-Cumplimiento-de-los-Objetivos-del-Proyecto)
 * [Autoevaluación (SEMAT)](Autoevaluación-(SEMAT))
 * [Diagrama de contexto](Diagrama-de-contexto)

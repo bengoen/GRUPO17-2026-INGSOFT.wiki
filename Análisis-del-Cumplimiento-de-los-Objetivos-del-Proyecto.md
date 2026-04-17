@@ -8,7 +8,7 @@ Este documento presenta una breve comparación de los objetivos definidos al ini
 | :--- | :--- | :---: |
 | **Reducir tiempo de aprobación a < 24 hrs.** | Se logró un flujo automatizado de punta a punta. La aprobación técnica es instantánea en el prototipo. | Logrado |
 | **Disminuir costo operativo en un 30%.** | Se logró la digitalización total al momento de la simulación, contrato y pagos, eliminando la carga manual administrativa. | Logrado |
-| **Incrementar participación de mercado (+40%).** | Se logró que la plataforma sea 100% funcional y competitiva técnicamente, el despliegue comercial es posible, pero aún no se ha realizado. | Logro Parcial |
+| **Incrementar participación de mercado (+40%).** | Se logró que la plataforma sea 100% funcional y competitiva técnicamente, el despliegue comercial es posible, pero aún no se ha realizado. | No Logrado, pero el despliegue está listo |
 | **Alcanzar NPS > 50.** | Se lograron finalizar la UX: Funciona óptimamente a través de un simulador React; y el portal de autogestión e historial de pagos transparente... Si bien en escenarios de prueba el producto responde adecuadamente, carecemos de pruebas en escenarios reales. | Logro Parcial |
 
 ---

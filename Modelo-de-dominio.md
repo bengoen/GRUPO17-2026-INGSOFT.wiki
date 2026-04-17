@@ -15,6 +15,7 @@ Con correcciones aplicadas que se especificaron por el ayudante.
 3. Adición del campo **contrato** a `Préstamo`
 4. Adición del campo **solicitante** a `Simulación`
 5. Cambios en `Solicitud`: Eliminación del campo **tipo** y adición de los campos **solicitante** y **simulación-asociada**
+6. `Préstamo` ahora se relaciona con `Pago` y no con `Cuotas`.
 
 ## ¿Por qué se hicieron estos cambios?
 1. Si bien son cambios sutiles, el nuevo lenguaje utilizado explica de mucho mejor forma el funcionamiento del sistema tal como está actualmente.
@@ -25,4 +26,4 @@ Con correcciones aplicadas que se especificaron por el ayudante.
 - Eliminación del campo **tipo**: Porque la plataforma está hecha para hacer un solo **tipo** de solicitud: La relativa a la obtención de un préstamo. En base a esto, no tiene sentido la categoría **tipo**.
 - Adición del campo **solicitante**: Misma razón que la adición de **solicitante** en `Simulación`: Motivos de seguridad en el proceso.
 - Adición del campo **simulación-asociada**: Nuestro producto está hacho con el objetivo de que la `Solicitud` se haga en base a la `Simulación` previamente realizada, por ende, resulta clave que esta categoría tenga un campo que reciba los datos de la `Simulación`.
-
+6. Se decidió cambiar la flecha de `Préstamo` hacia `Pago` y no más hacia `Cuotas` debido a que la obligación del cliente es realizar un `Pago` a través de un **Portal de Pago** (valga la redundancia acá, notar que el **Portal de Pago** es un [Actor Relevante](Actores-Relevantes)), esta nueva relación entre entidades refleja de mejor manera el funcionamiento del producto e integra de mejor manera a los [Actores Relevantes](Actores-Relevantes) dentro del modelo de dominio.

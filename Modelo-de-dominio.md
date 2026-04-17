@@ -10,4 +10,4 @@ Con correcciones aplicadas que se especificaron por el ayudante.
 </figure>
 
 ## ¿Qué se cambió?
-1. **Incorporación del campo ´Hisorial Laboral´ a ´Cliente´**: 
+1. **Incorporación del campo `Hisorial Laboral` a ´Cliente´**: 

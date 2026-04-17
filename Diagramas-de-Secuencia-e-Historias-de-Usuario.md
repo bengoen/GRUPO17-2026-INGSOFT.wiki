@@ -1,3 +1,4 @@
+# A&DSW, 2025-2
 ## Diagrama de Secuencia 1 – HU001: Simular y Crear Solicitud de Préstamo
 **Historia de Usuario (HU001):** Como Cliente (persona natural), quiero poder simular diferentes opciones de préstamo y luego enviar una solicitud formal.  
 **Escenario:** El cliente ingresa monto y plazo, simula el préstamo y confirma para crear la solicitud.
@@ -52,3 +53,45 @@
 - Dado que estoy visualizando el historial de pagos de un préstamo, cuando selecciono un pago específico, entonces el sistema muestra un comprobante simple del pago, incluyendo número de cuota, fecha de pago y monto pagado.
 - Dado que un préstamo aún no posee pagos registrados, cuando accedo a su historial de pagos, entonces el sistema muestra un mensaje informativo indicando que todavía no existen pagos asociados a ese préstamo.
 - Dado que poseo múltiples préstamos en la plataforma, cuando cambio entre distintos préstamos dentro de la sección "Mis Préstamos", entonces el historial de pagos se actualiza mostrando únicamente los pagos correspondientes al préstamo seleccionado.
+
+---
+
+# Ingeniería de Software, 2026-1
+
+## HU007: Carga de Documentos y Captura Digital Automática
+**Historia de Usuario (HU007):** Como Cliente (persona natural), quiero subir mis documentos, para que el sistema escanee y capture la información requerida para la evaluación del préstamo de forma automática.
+
+### Criterios de Aceptación:
+- Dado que me encuentro en la nueva modalidad del proceso de solicitud, cuando subo mis documentos, entonces el sistema escanea, digitaliza y captura la información contenida en ellos.
+- Dado que el sistema ha escaneado mis archivos, cuando finaliza la extracción de datos, entonces la captura valida la integridad y consistencia de los documentos.
+- Dado que el escaneo automático no logró capturar todo, cuando reviso el formulario, entonces completo manualmente lo faltante.
+
+---
+
+## HU008: Recepción y Aceptación de Préstamo Pre-aprobado (Campaña)
+**Historia de Usuario (HU008):** Como Cliente potencial, quiero ser notificado si poseo una oferta de crédito pre-aprobada mediante una campaña, para evaluar si acepto la oferta y el monto sugerido.
+
+### Criterios de Aceptación:
+- Dado que la institución realiza una evaluación masiva, cuando cumplo con el Modelo de Scoring en base a mis antecedentes financieros personales, entonces recibo un aviso a través de una campaña de Marketing utilizando los canales digitales disponibles.
+- Dado que he recibido la notificación, cuando reviso la oferta pre-aprobada, entonces el sistema me permite decidir aceptar el Monto pre-aprobado o uno menor.
+- Dado que he confirmado el monto, cuando acepto la oferta, entonces se inicia el proceso de otorgamiento.
+
+---
+
+## HU009: Notificaciones Proactivas de Vencimiento y Cobranza
+**Historia de Usuario (HU008):** Como Cliente con un préstamo activo, quiero recibir notificaciones sobre mi préstamo, para estar informado del vencimiento futuro o atrasado de las cuotas que debo pagar.
+
+### Criterios de Aceptación:
+- Dado que tengo una o más cuotas próximas a vencer o atrasadas, cuando se ejecuta el proceso de cobranza, entonces el sistema me envía un aviso a través de cualquier canal digital disponible (como web, app, whatsapp, mail, etc.).
+- Dado que he recibido una notificación de cobranza, cuando leo el aviso, entonces este me orienta para que pueda pagar a través de todas las opciones disponibles.
+
+---
+
+## HU010: Visualización del Scoring de Riesgo al Solicitar Préstamo
+**Historia de Usuario (HU008):** Como Cliente (persona natural), quiero conocer mi puntaje (Scoring) de riesgo al momento de solicitar un préstamo, para evaluar qué tan seguro y recomendable es para mí asumir dicho compromiso financiero.
+
+### Criterios de Aceptación:
+- Dado que me encuentro completando una solicitud de préstamo y el sistema ha evaluado mis antecedentes financieros, cuando reviso la vista de resumen de mi solicitud, entonces el sistema me muestra un valor alto en mi puntaje de Scoring, indicándome de forma clara que es seguro y favorable tomar el préstamo.
+- Dado que me encuentro completando una solicitud de préstamo y el sistema ha evaluado mis antecedentes financieros, cuando reviso la vista de resumen de mi solicitud, entonces el sistema me muestra un valor bajo en mi puntaje de Scoring, emitiendo una advertencia visual de que no es seguro ni recomendable para mí adquirir esa deuda.
+
+---

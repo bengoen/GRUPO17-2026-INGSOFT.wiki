@@ -11,7 +11,18 @@ Con correcciones aplicadas que se especificaron por el ayudante.
 
 ## ¿Qué se cambió?
 1. Mejoras en el lenguaje de negocios utilizado.
-1. **Incorporación del campo `Hisorial Laboral` a `Cliente`**
-2. Adición del campo **contrato** a `Préstamo`
-3. Adición del campo **solicitante** a `Simulación`
-4. Cambios en `Solicitud`: Eliminación del campo **tipo** y adición de los campos **solicitante** y **simulación-asociada**
+2. `Historial Laboral` pasa a ser parte de `Cliente`
+3. Adición del campo **contrato** a `Préstamo`
+4. Adición del campo **solicitante** a `Simulación`
+5. Cambios en `Solicitud`: Eliminación del campo **tipo** y adición de los campos **solicitante** y **simulación-asociada**
+
+## ¿Por qué se hicieron estos cambios?
+1. Si bien son cambios sutiles, el nuevo lenguaje utilizado explica de mucho mejor forma el funcionamiento del sistema tal como está actualmente.
+2. Porque, por sí solo, el `Historial Laboral` no aporta nada, requiere de la existencia de un `Cliente` para tener sentido... Por esta razón, resultaba más conveniente incorporar la categoría entera dentro de `Cliente`.
+3. Porque dentro de los [Actores Relevantes](Actores-Relevantes) incorporamos a servicios externos como **Servicio de firma digital** y **Servicio de verificación de identidad**. En base a lo anterior, resulta coherente la adición un campo **contrato**, que dicte toda la normativa legal para poder optar definitivamente al `Préstamo`.
+4. Porque en la lógica del negocio es importante mantener identificada a la persona responsable de crear la `Simulación`, de este modo, en caso de cualquier percance, siempre se podrán realizar auditorías internas.
+5. Vamos por partes:
+- Eliminación del campo **tipo**: Porque la plataforma está hecha para hacer un solo **tipo** de solicitud: La relativa a la obtención de un préstamo. En base a esto, no tiene sentido la categoría **tipo**.
+- Adición del campo **solicitante**: Misma razón que la adición de **solicitante** en `Simulación`: Motivos de seguridad en el proceso.
+- Adición del campo **simulación-asociada**: Nuestro producto está hacho con el objetivo de que la `Solicitud` se haga en base a la `Simulación` previamente realizada, por ende, resulta clave que esta categoría tenga un campo que reciba los datos de la `Simulación`.
+

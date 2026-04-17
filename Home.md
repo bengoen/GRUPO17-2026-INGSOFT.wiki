@@ -22,10 +22,12 @@ Se enlistan, además:
 ### INF225 - Ingeniería de Software
 * [Análisis del Cumplimiento de los Objetivos del Proyecto](Análisis-del-Cumplimiento-de-los-Objetivos-del-Proyecto)
 * [Autoevaluación (SEMAT)](Autoevaluación-(SEMAT))
+* [Diagrama de contexto](Diagrama-de-contexto)
+* [Modelo de dominio](Modelo-de-dominio)
 * [Objetivos y Criterios de Éxito](Objetivos-y-Criterios-de-Éxito)
 * [Revisión del estado de los requisitos del proyecto base](Revisión-del-estado-de-los-requisitos-del-proyecto-base)
-* [Tres Alphas prioritarias y medidas concretas](Tres-Alphas-prioritarias)
 * [Tablero de Alcance](Tablero-de-Alcance)
+* [Tres Alphas prioritarias y medidas concretas](Tres-Alphas-prioritarias)
 
 Se enlistan, además:
 * [PPTs del ramo](https://aula.usm.cl/mod/folder/view.php?id=7255494)

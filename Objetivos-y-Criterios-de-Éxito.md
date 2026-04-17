@@ -21,7 +21,7 @@ Consolidar **Tu Prestamo Digital** como una plataforma web de punta a punta para
 ---
 ## Definición Original - INF236 (Semestre Anterior)
 
-##Objetivos y Criterios de Éxito
+## Objetivos y Criterios de Éxito
 Se distinguen dos tipos de objetivos: los del **Producto**, que se enfocan en el valor que la solución aportará al negocio y los del **Proyecto**, que se centran en la ejecución exitosa de la solución.
 
 ## Objetivos del Producto (Metas de Negocio)

@@ -24,7 +24,7 @@ Se enlistan, además:
 * [Análisis del Cumplimiento de los Objetivos del Proyecto](Análisis-del-Cumplimiento-de-los-Objetivos-del-Proyecto)
 * [Autoevaluación (SEMAT)](Autoevaluación-(SEMAT))
 * [Diagrama de contexto](Diagrama-de-contexto#diagrama-de-contexto-ingeniería-de-software-2026-1)
-[Diagramas de Secuencia e Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario#ingeniería-de-software-2026-1)
+* [Diagramas de Secuencia e Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario#ingeniería-de-software-2026-1)
 * [Modelo de dominio](Modelo-de-dominio#modelo-de-dominio-ingeniería-de-software-2026-1)
 * [Objetivos y Criterios de Éxito](Objetivos-y-Criterios-de-Éxito)
 * [Revisión del estado de los requisitos del proyecto base](Revisión-del-estado-de-los-requisitos-del-proyecto-base)

@@ -20,11 +20,12 @@ Se enlistan, además:
 * [Video de la presentación del proyecto](https://aula.usm.cl/mod/resource/view.php?id=6926137)
 
 ### INF225 - Ingeniería de Software
+* [Análisis del Cumplimiento de los Objetivos del Proyecto](Análisis-del-Cumplimiento-de-los-Objetivos-del-Proyecto)
 * [Autoevaluación (SEMAT)](Autoevaluación-(SEMAT))
+* [Objetivos y Criterios de Éxito](Objetivos-y-Criterios-de-Éxito)
 * [Revisión del estado de los requisitos del proyecto base](Revisión-del-estado-de-los-requisitos-del-proyecto-base)
 * [Tres Alphas prioritarias y medidas concretas](Tres-Alphas-prioritarias)
 * [Tablero de Alcance](Tablero-de-Alcance)
-* [Objetivos y Criterios de Éxito](Objetivos-y-Criterios-de-Éxito)
 
 Se enlistan, además:
 * [PPTs del ramo](https://aula.usm.cl/mod/folder/view.php?id=7255494)

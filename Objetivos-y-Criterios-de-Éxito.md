@@ -7,7 +7,7 @@ El [Análisis del Cumplimiento de los Objetivos del Proyecto](Análisis-del-Cump
 
 ## Objetivo actualizado del producto
 
-Consolidar **Tu Prestamo Digital** como una plataforma web de punta a punta para la gestión de prestamos de consumo, capaz de soportar el ciclo principal del solicitante desde el **registro**, la **simulación** y la **creación de solicitudes**, hasta el **seguimiento del estado**, la **formalizacion del contrato**, la **gestión de prestamos activos**, el **pago de cuotas** y la **consulta del historial de pagos**, incorporando en la nueva etapa del proyecto las integraciones externas y controles pendientes necesarios para evolucionar desde un prototipo funcional hacia un producto operable y trazable.
+Consolidar **Tu Préstamo Digital** como una plataforma web de punta a punta para la gestión de prestamos de consumo, capaz de soportar el ciclo principal del solicitante desde el **registro**, la **simulación** y la **creación de solicitudes**, hasta el **seguimiento del estado**, la **formalizacion del contrato**, la **gestión de prestamos activos**, el **pago de cuotas** y la **consulta del historial de pagos**, incorporando en la nueva etapa del proyecto las integraciones externas y controles pendientes necesarios para evolucionar desde un prototipo funcional hacia un producto operable y trazable.
 
 ## Objetivos especificos derivados del estado actual y de los nuevos requerimientos
 

@@ -8,9 +8,12 @@ Se priorizó `HU010: Scoring de Riesgo` para su futura implementación por su im
 ### Subtareas realizadas durante el desarrollo de HU010
 
 Con el fin de agilizar el desarrollo de esta historia de usuario, el desarrollo de la misma se dividió en las siguientes subtareas:
-1. Subtarea 1: Descripción
-2. Subtarea 2: Descripción
-3. Subtarea 3: Descripción
+1. Modelo ML (Python/XGBoost): Crear el "cerebro" del sistema. Descargar un dataset público de riesgo crediticio (Kaggle), limpiar los datos, entrenar un modelo XGBoost que prediga la probabilidad de que un cliente no pague (default), y calibrar esa probabilidad a un puntaje amigable de 300 a 850 puntos. El resultado es un archivo credit_model.pkl listo para ser consumido por una API. También se define aquí la tabla de tasas de interés asignadas según el tramo de score.
+
+2. Backend (FastAPI + Node.js + DB): Construir toda la infraestructura para que el modelo funcione en producción. Esto incluye: un microservicio Python (FastAPI) como contenedor Docker que carga el modelo y expone un endpoint /predict; los filtros duros (reglas de negocio que rechazan antes del modelo); un proxy en Node.js (/api/scoring/evaluate) que orquesta la llamada al microservicio, guarda el score en la DB, y asigna la tasa de interés; un endpoint de validación de carga financiera que verifica que (deuda + cuota nueva) / ingreso ≤ 40%; la migración SQL que agrega las columnas de score a applicants; y la integración en Docker Compose para que todo levante junto.
+
+3. Frontend (ScoreCard + Integración UI):
+Lo que el usuario ve y toca. Incluye: una nueva vista /credit-evaluation con formulario para datos adicionales (deuda, antigüedad laboral, dependientes) y que muestra el resultado del scoring; un componente ScoreCard con gauge semicircular animado que cambia de color según el riesgo (verde/naranja/rojo); la modificación del simulador para que use la tasa personalizada del perfil en vez de la genérica; la validación visual de carga financiera al confirmar la simulación; y los estados de loading/error/rechazo con retroalimentación.
 
 ## Pruebas unitarias
 Se diseñaron e implementaron 4 casos de pruebas unitarias en Python usando el framework `unittest`. El desarrollo del código se puede encontrar en la carpeta [tests/](https://github.com/bengoen/GRUPO17-2026-INGSOFT/tree/main/tests) que está en la raíz del repositorio.

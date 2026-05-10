@@ -44,4 +44,4 @@ Se adjunta a continuación la tabla solicitada en el enunciado del Hito, junto c
 | **Rechazo Crédito sin Registro** | `/api/loan-requests` | `POST` | `{ "term_months": 12, "amount": 5000 }` (Sin applicant_id) | **401 Unauthorized**<br>`{ "error": "debe registrarse" }` | **HU001:** Prueba de seguridad. No se permiten solicitudes de crédito anónimas o sin ID de solicitante. |
 
 ### Captura de pantalla tras realizar las pruebas
-<img width="2000" height="286" alt="image" src="https://github.com/user-attachments/assets/c1ae636b-acdf-438e-8527-c32df3150f96" />
+<img width="2000" alt="image" src="https://github.com/user-attachments/assets/c1ae636b-acdf-438e-8527-c32df3150f96" />

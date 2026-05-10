@@ -1,5 +1,4 @@
 # Desarrollo Hito 3
-
 Esta página contiene el desarrollo realizado durante el Hito 3 de **Ingeniería de Software**.
 
 ## Historia de Usuario Priorizada

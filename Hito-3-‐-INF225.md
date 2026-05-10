@@ -1,7 +1,7 @@
 # Desarrollo Hito 3
 Esta página contiene el desarrollo realizado durante el Hito 3 de **Ingeniería de Software**.
 
-## Historia de Usuario Priorizada
+## Historia de Usuario Priorizada
 
 Se priorizó `HU010: Scoring de Riesgo` para su futura implementación por su impacto directo en el flujo de solicitud y baja dependencia de integraciones externas (para más información de la HU, véase [Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario)
 

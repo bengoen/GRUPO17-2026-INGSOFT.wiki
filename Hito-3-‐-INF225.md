@@ -3,14 +3,14 @@ Esta página contiene el desarrollo realizado durante el Hito 3 de **Ingeniería
 
 ## Historia de Usuario Priorizada
 
-Se priorizó `HU010: Scoring de Riesgo` para su futura implementación por su impacto directo en el flujo de solicitud y baja dependencia de integraciones externas (para más información de la HU, véase [Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario))
+Se priorizó `HU010: Scoring de Riesgo` para su futura implementación por su impacto directo en el flujo de solicitud y baja dependencia de integraciones externas (para más información de la HU, véase [Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario)).
 
 ### Subtareas realizadas durante el desarrollo de HU010
 
 Con el fin de agilizar el desarrollo de esta historia de usuario, el desarrollo de la misma se dividió en las siguientes subtareas:
-1. [Subtarea 1]: [Descripción]
-2. [Subtarea 2]: [Descripción]
-3. [Subtarea 3]: [Descripción]
+1. Subtarea 1: Descripción
+2. Subtarea 2: Descripción
+3. Subtarea 3: Descripción
 
 ## Pruebas unitarias
 Se diseñaron e implementaron 4 casos de pruebas unitarias en Python usando el framework `unittest`. El desarrollo del código se puede encontrar en la carpeta [tests/](https://github.com/bengoen/GRUPO17-2026-INGSOFT/tree/main/tests) que está en la raíz del repositorio.
@@ -44,4 +44,4 @@ Se adjunta a continuación la tabla solicitada en el enunciado del Hito, junto c
 | **Rechazo Crédito sin Registro** | `/api/loan-requests` | `POST` | `{ "term_months": 12, "amount": 5000 }` (Sin applicant_id) | **401 Unauthorized**<br>`{ "error": "debe registrarse" }` | **HU001:** Prueba de seguridad. No se permiten solicitudes de crédito anónimas o sin ID de solicitante. |
 
 ### Captura de pantalla tras realizar las pruebas
-<img width="1934" height="286" alt="image" src="https://github.com/user-attachments/assets/c1ae636b-acdf-438e-8527-c32df3150f96" />
+<img width="2000" height="286" alt="image" src="https://github.com/user-attachments/assets/c1ae636b-acdf-438e-8527-c32df3150f96" />

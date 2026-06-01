@@ -32,6 +32,26 @@
 - Dado que me encuentro autenticado en el sistema, cuando accedo a la sección "Mi Cuenta", entonces puedo visualizar un resumen de mis datos de perfil y tengo la opción de cerrar mi sesión de forma segura.
 - Dado que he iniciado sesión con mi cuenta, cuando consulto las secciones de "Mis Solicitudes" o "Mis Préstamos Activos", entonces el sistema detecta mi identidad y filtra automáticamente los resultados para mostrar únicamente los registros que me pertenecen.
 
+### Hito 4
+<img width="2555" height="1268" alt="Evidencia Hito 4" src="https://github.com/user-attachments/assets/55f25df7-be7b-4370-9fb0-d8a345f236b9" />
+Rationale:
+Las pruebas del Hito 3 confirmaron que el sistema rechaza solicitantes menores de edad y que una solicitud sin applicantId es rechazada. Sin embargo, el hallazgo arquitectonico muestra que applicantId se guarda en localStorage y se envia desde el cliente. Esto cumple una precondicion funcional, pero no asegura identidad real ni control de acceso robusto.
+
+Nueva version de la HU:
+Como solicitante registrado, quiero iniciar sesion de forma segura y mantener una identidad validada por el servidor, para crear y consultar solo mis propias solicitudes, contratos, pagos y notificaciones.
+
+Criterios de aceptacion:
+1. El registro rechaza menores de 18 anos y almacena la password solo como hash.
+2. El login exitoso crea una sesion server-side o token firmado en cookie httpOnly/Secure/SameSite.
+3. Los endpoints protegidos no aceptan applicantId como fuente de identidad; lo derivan de la sesion/token.
+4. Una solicitud, pago, contrato o notificacion de otro usuario retorna 403.
+5. Un usuario no autenticado recibe 401 al crear solicitudes, ver prestamos, pagar cuotas o firmar contratos.
+6. localStorage puede usarse solo como apoyo visual, no como mecanismo de autorizacion.
+
+Artefactos afectados:
+HU004, criterios de aceptacion, endpoints Express, vistas login/register, middleware de autenticacion, pruebas de acceso autorizado/no autorizado.
+
+
 ---
 
 ## HU005: Pago de Cuotas del Préstamo

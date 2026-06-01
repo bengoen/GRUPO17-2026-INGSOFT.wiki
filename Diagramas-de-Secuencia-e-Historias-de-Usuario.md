@@ -33,7 +33,7 @@
 - Dado que he iniciado sesión con mi cuenta, cuando consulto las secciones de "Mis Solicitudes" o "Mis Préstamos Activos", entonces el sistema detecta mi identidad y filtra automáticamente los resultados para mostrar únicamente los registros que me pertenecen.
 
 ### Hito 4
-<img width="2555" height="1000" alt="Evidencia Hito 4" src="https://github.com/user-attachments/assets/55f25df7-be7b-4370-9fb0-d8a345f236b9" />
+<img width="2555" height="500" alt="Evidencia Hito 4" src="https://github.com/user-attachments/assets/55f25df7-be7b-4370-9fb0-d8a345f236b9" />
 Rationale:
 Las pruebas del Hito 3 confirmaron que el sistema rechaza solicitantes menores de edad y que una solicitud sin applicantId es rechazada. Sin embargo, el hallazgo arquitectonico muestra que applicantId se guarda en localStorage y se envia desde el cliente. Esto cumple una precondicion funcional, pero no asegura identidad real ni control de acceso robusto.
 

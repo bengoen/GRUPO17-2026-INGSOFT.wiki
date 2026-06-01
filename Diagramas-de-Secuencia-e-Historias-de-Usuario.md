@@ -21,6 +21,29 @@
 
 <img width="720" height="459" alt="Diagrama HU003" src="https://github.com/user-attachments/assets/0ad5d7ce-c09e-42ac-aa33-1ef5002b5ede" />
 
+### Hito 4
+
+**Rationale:**
+La HU actual permite revisar contrato, iniciar firma simulada y activar el préstamo con código. Esto demuestra el flujo, pero no satisface completamente seguridad, evidencia legal ni integración real. Además, la firma debe quedar atada a una identidad autenticada y a eventos auditables antes de activar el préstamo.
+<img width="1166" height="433" alt="Evidencia_hu03" src="https://github.com/user-attachments/assets/f29fb68d-b5da-4271-9aa7-b6470808ab6d" />
+
+**Nueva versión de la HU:**
+Como solicitante con una solicitud aprobada, quiero revisar el contrato y firmarlo digitalmente con validación de identidad y evidencia del proveedor, para que mi préstamo se active solo cuando la firma sea verificable.
+
+**Criterios de aceptación:**
+1. Solo el titular autenticado puede revisar y firmar su contrato.
+2. La firma solo puede iniciarse si la solicitud está APPROVED o CONTRACT_PENDING.
+3. Al iniciar firma se registra CONTRACT_SENT_TO_SIGNATURE con provider_transaction_id.
+4. El contrato firmado conserva contract_hash, signed_at, provider_signature_id y evidencia de firma.
+5. La confirmación de firma acepta solo respuesta válida del proveedor o código vigente asociado al intento.
+6. Una firma inválida, vencida o de otro usuario retorna error y no activa el préstamo.
+7. Una firma exitosa registra CONTRACT_SIGNED y DISBURSEMENT_STARTED en loan_request_events.
+8. Si el préstamo ya está ACTIVE, repetir la confirmación responde de forma idempotente sin duplicar eventos críticos.
+9. Solicitudes REJECTED o PENDING_EVAL no pueden firmarse.
+10. En ambiente de pruebas se usa MockSign; en integración/producción se usa SignatureProvider real configurado por secretos.
+
+**Artefactos afectados:**
+HU003, endpoints contract/review/start-sign/confirm-sign, tabla de eventos, tabla o columnas de evidencia de firma, adapter SignatureProvider, pruebas de estado válido/inválido e idempotencia.
 ---
 
 ## HU004: Registro, Autenticación y Gestión de Perfil
@@ -33,10 +56,9 @@
 - Dado que he iniciado sesión con mi cuenta, cuando consulto las secciones de "Mis Solicitudes" o "Mis Préstamos Activos", entonces el sistema detecta mi identidad y filtra automáticamente los resultados para mostrar únicamente los registros que me pertenecen.
 
 ### Hito 4
-<img width="2555" height="500" alt="Evidencia Hito 4" src="https://github.com/user-attachments/assets/55f25df7-be7b-4370-9fb0-d8a345f236b9" />
 Rationale:
 Las pruebas del Hito 3 confirmaron que el sistema rechaza solicitantes menores de edad y que una solicitud sin applicantId es rechazada. Sin embargo, el hallazgo arquitectonico muestra que applicantId se guarda en localStorage y se envia desde el cliente. Esto cumple una precondicion funcional, pero no asegura identidad real ni control de acceso robusto.
-
+<img width="2555" height="500" alt="Evidencia Hito 4" src="https://github.com/user-attachments/assets/55f25df7-be7b-4370-9fb0-d8a345f236b9" />
 Nueva version de la HU:
 Como solicitante registrado, quiero iniciar sesion de forma segura y mantener una identidad validada por el servidor, para crear y consultar solo mis propias solicitudes, contratos, pagos y notificaciones.
 
@@ -63,6 +85,28 @@ HU004, criterios de aceptacion, endpoints Express, vistas login/register, middle
 - Dado que una cuota es pagada después de su fecha de vencimiento, cuando registro ese pago, entonces el sistema calcula automáticamente un recargo por mora según una regla simple definida por el negocio (por ejemplo, un 2% del monto de la cuota).
 - Dado que he registrado el pago de una cuota, cuando vuelvo a revisar el estado del préstamo, entonces el sistema muestra esa cuota como “Pagada” y el saldo pendiente se actualiza correctamente.
 
+### Hito 4
+
+**Rationale:**
+El sistema ya inicia pagos con Webpay Plus, registra token/buy_order/session_id y confirma pagos con commit. La limitación técnica es que Transbank está en ambiente de integración, no existe cálculo de mora por atrasos y la trazabilidad financiera todavía depende de cuotas calculadas dinámicamente. Esto requiere reformular la HU para cubrir deuda post-desembolso real.
+<img width="619" height="193" alt="Evidencia HU5" src="https://github.com/user-attachments/assets/82b145a7-bb8d-4079-a617-682c7c11a3f1" />
+**Nueva versión de la HU:**
+Como cliente con un préstamo activo, quiero consultar mis cuotas, ver su estado actualizado, conocer eventuales cargos por mora y pagar la cuota pendiente mediante Webpay Plus, para mantener mi préstamo al día con trazabilidad completa del pago.
+
+**Criterios de aceptación:**
+1. Solo el titular autenticado puede ver y pagar cuotas de su préstamo activo o desembolsado.
+2. Al activar/desembolsar el préstamo se genera un ledger persistido de cuotas.
+3. Cada cuota muestra número, vencimiento, monto base, estado, monto de mora si aplica y fecha de pago.
+4. El inicio de pago registra PAYMENT_INITIATED con token, buy_order y monto.
+5. El commit de Transbank es idempotente: un mismo token no duplica pagos ni cambia dos veces la misma cuota.
+6. Si Webpay autoriza, la cuota queda PAID/AUTHORIZED, se registra paid_at y evento PAYMENT_AUTHORIZED.
+7. Si Webpay falla o expira, la cuota sigue pendiente y se registra PAYMENT_FAILED.
+8. Las cuotas vencidas calculan días de atraso y monto de mora según regla documentada.
+9. Existe historial de pagos visible para el cliente y auditable por soporte.
+10. Producción debe usar credenciales y ambiente Transbank configurados por secretos.
+
+**Artefactos afectados:**
+HU005/HU006, endpoints payments, tabla loan_installment_payments, nuevo ledger de cuotas, workers de cobranza, pruebas de idempotencia, mora y autorización.
 ---
 
 ## HU006: Consultar historial de pagos de mis cuotas (Historial + Comprobante simple)

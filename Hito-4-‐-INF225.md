@@ -51,3 +51,19 @@ Para integraciones, conviene aislar Transbank y firma digital detrás de interfa
 **Trade-off 4: Integraciones mock/sandbox vs proveedores reales.**
 * **Ventaja actual:** reduce dependencia externa y permite avanzar en pruebas académicas.
 * **Riesgo:** criterios de aceptación pueden parecer cumplidos aunque falten certificación, seguridad operacional y evidencia legal.
+
+---
+
+## Revisión de Historias de Usuario
+En particular, se trabajó con las historias de usuario `HU003` y `HU004` y `HU005`. Se detalla el trabajo realizado en estas historias de usuario a continuación:
+
+### `HU003 - Gestionar la Aprobación y Firma del Préstamo`
+Se hicieron dos cambios relevantes en esta historia de usuario que van en pos de reforzar la integridad, la seguridad y el correcto funcionamiento del sitio. Los cambios se describen a continuación:
+- **Se reforzó la seguridad en el proceso de firma**: Al momento de confirmar la firma digital, la plataforma solicita un código de verificación de 6 dígitos que debería llegar al correo electrónico del usuario. Anteriormente, se podía ingresar cualquier código y el sistema iba a proceder igualmente, sin la verificación correspondiente... Esto fue modificado con el fin de reforzar la seguridad en el proceso de firma, dejando como únicos códigos válidos el código por defecto `123456`, o bien, el código recibido por el usuario en su correo electrónico.
+- **Se estableció un límite de solicitudes simultáneas**: Anteriormente, el sistema permitía crear dos solicitudes simultáneamente, sin esperar a que la primera se termine antes de solicitar una nueva... Esto podía implicar problemas tanto para el usuario como para el correcto funcionamiento de la página: Por un lado, si al usuario se le permite iniciar solicitudes de manera descontrolada, al final es probable que termine con un listado interminable de solicitudes, por lo que encontrar la solicitud definitiva iba a resultar poco eficiente y placentero; por otro lado, para el sitio, tener que almacenar la información de múltiples solicitudes sin terminar iba a ser, aparte de muy costoso, innecesario de implementar (debido a lo recién explicado desde el punto de vista del usuario)... Por lo que esta característica fue modificada y ahora los usuarios solo pueden tener una solicitud abierta, la cual debe cerrarse antes de realizar una nueva.
+
+### HU004 - Registro, autenticación y gestión de perfil
+A grandes rasgos, la diferencia principal en el sistema es que se cambió la forma en que éste reconoce y recuerda quién está navegando. Antes, la aplicación confiaba ciegamente en un número guardado en el navegador (el localStorage), lo que significaba que cualquier persona podía cambiar ese número fácilmente y ver los préstamos o contratos de otro usuario. Se realizó este cambio y se implementaron sesiones seguras en el servidor (cookies JWT), pues representaba una vulnerabilidad de seguridad crítica; ahora, el sistema es el que controla el acceso de forma segura y criptográfica, garantizando que sea imposible suplantar la identidad de otra persona o acceder a rutas privadas sin haber iniciado sesión correctamente con correo y contraseña.
+
+### HU005 - Pago de cuotas del préstamo
+De manera resumida, el cambio consistió en dejar de calcular matemáticamente las cuotas "al vuelo", pasando a guardarlas permanentemente en una tabla oficial de la base de datos (un Ledger) justo en el instante en que se firma el contrato. Se realizó este cambio por qué un sistema financiero real no puede depender de cálculos momentáneos en memoria; necesita un historial inmutable y trazable de cada cuota para saber exactamente cuál está pagada, cuál está pendiente y poder sumarle recargos por atraso (mora del 5%), además de permitir que pasarelas como Webpay confirmen y marquen como saldadas cuotas específicas sin margen de error.

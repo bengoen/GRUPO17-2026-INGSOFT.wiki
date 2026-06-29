@@ -27,6 +27,7 @@ Se enlistan, además:
 * [Diagramas de Secuencia e Historias de Usuario](Diagramas-de-Secuencia-e-Historias-de-Usuario#ingeniería-de-software-2026-1)
 * [Hito 3 - INF225](Hito-3-%E2%80%90-INF225)
 * [Hito 4 - INF225](Hito-4-%E2%80%90-INF225)
+* [Hito 5 - INF225](Hito-5-%E2%80%90-INF225)
 * [Modelo de dominio](Modelo-de-dominio#modelo-de-dominio-ingeniería-de-software-2026-1)
 * [Objetivos y Criterios de Éxito](Objetivos-y-Criterios-de-Éxito)
 * [Revisión del estado de los requisitos del proyecto base](Revisión-del-estado-de-los-requisitos-del-proyecto-base)
